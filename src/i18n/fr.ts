@@ -1,3 +1,12 @@
+import type { ProfileId } from "@/config/profiles";
+import type {
+  PublicationCategory,
+  writeupDifficulties,
+  writeupPlatforms,
+} from "@/config/publications";
+import type { ApprenticeshipDetail } from "@/config/resume";
+import type { trainingKinds } from "@/config/training";
+
 export const fr = {
   languageName: "Version française",
   ogLocale: "fr_FR",
@@ -10,16 +19,15 @@ export const fr = {
   home: {
     title: "Paul Viandier | Cybersécurité offensive & astrophysique",
     description:
-      "Paul Viandier se forme à la sécurité offensive\u00a0: pentest, Red Teaming et Active Directory. Découvrez ses projets, ses outils et son goût pour l'astrophysique.",
+      "Paul Viandier se forme à la sécurité offensive et recherche une alternance en systèmes, réseaux et cybersécurité. Projets, outils et astrophysique.",
   },
   hero: {
     titleLines: ["Je cherche les failles.", "Et les étoiles."],
     intro:
-      "Paul Viandier, 21 ans. Je me forme à la sécurité offensive, du pentest au Red Teaming, en passant par Active Directory. L'astrophysique est mon autre terrain d'exploration.",
+      "Je m'appelle Paul Viandier et je me forme à la sécurité offensive, du pentest au Red Teaming, en passant par Active Directory. Je recherche une alternance en systèmes, réseaux et cybersécurité. L'astrophysique est mon autre terrain d'exploration.",
   },
   sections: {
     projects: {
-      label: "Projets",
       title: "Projets",
       description: "Je construis pour comprendre, et le code est public.",
     },
@@ -28,6 +36,10 @@ export const fr = {
       title: "Boîte à outils",
       description: "Les classiques du métier, de la reconnaissance à la post-exploitation. Je les connais, et j'apprends à les maîtriser.",
     },
+    training: {
+      title: "Formations",
+      description: "Mes parcours terminés et leurs certificats.",
+    },
     astrophysics: {
       label: "Astrophysique",
       title: "Astrophysique",
@@ -35,12 +47,42 @@ export const fr = {
     },
   },
   projects: {
-    portfolio: {
-      name: "Portfolio",
-      description:
-        "Le site que vous parcourez, pensé comme une application à défendre\u00a0: politique de sécurité stricte, formulaire vérifié côté serveur et aucun traceur publicitaire.",
-    },
+    label: "Projets",
+    metaTitle: "Projets | Paul Viandier",
+    metaDescription:
+      "Projets techniques de Paul Viandier\u00a0: développement, systèmes, réseaux, cybersécurité et homelab, avec leur architecture et leurs difficultés.",
+    title: "Projets",
+    description: "Chaque fiche détaille l'objectif, l'architecture, les difficultés et les solutions.",
+    back: "Tous les projets",
+    details: "Voir le projet",
     sourceCode: "Voir le code source",
+    skills: "Compétences travaillées",
+    categories: {
+      development: "Développement",
+      linux: "Administration Linux",
+      networking: "Réseaux",
+      cybersecurity: "Cybersécurité",
+      virtualization: "Virtualisation",
+      homelab: "Homelab et infrastructure",
+    } satisfies Record<PublicationCategory<"projects">, string>,
+  },
+  training: {
+    label: "Formations",
+    metaTitle: "Formations et certifications | Paul Viandier",
+    metaDescription:
+      "Formations suivies par Paul Viandier en informatique et cybersécurité, avec les connaissances acquises et les certificats.",
+    title: "Formations",
+    description: "Mes parcours de formation, les connaissances acquises et les certificats obtenus.",
+    all: "Toutes les formations",
+    kinds: {
+      path: "Parcours d'apprentissage",
+      course: "Autres formations",
+      certification: "Certifications",
+    } satisfies Record<(typeof trainingKinds)[number], string>,
+    completedAt: "Terminé le",
+    certificate: "Voir le certificat",
+    profile: "Mon profil",
+    preview: "Aperçu du certificat",
   },
   tools: {
     tryHackMe: "Mon profil TryHackMe",
@@ -72,21 +114,85 @@ export const fr = {
       "Write-ups de cybersécurité offensive de Paul Viandier\u00a0: Active Directory, web, élévation de privilèges et recherche.",
     title: "Write-ups",
     description: "La démarche compte autant que le résultat\u00a0: chaque étape est expliquée.",
-    filter: "Filtrer par catégorie",
-    all: "Tous",
     categories: {
       "active-directory": "Active Directory",
       web: "Web",
       privesc: "PrivEsc",
       research: "Recherche",
-    },
-    difficulties: { easy: "Facile", medium: "Moyen", hard: "Difficile", insane: "Extrême" },
+    } satisfies Record<PublicationCategory<"writeups">, string>,
+    difficulties: {
+      easy: "Facile",
+      medium: "Moyen",
+      hard: "Difficile",
+      insane: "Extrême",
+    } satisfies Record<(typeof writeupDifficulties)[number], string>,
+    platforms: {
+      tryhackme: "TryHackMe",
+      hackthebox: "Hack The Box",
+      "root-me": "Root-Me",
+      personal: "Lab personnel",
+    } satisfies Record<(typeof writeupPlatforms)[number], string>,
+    back: "Tous les write-ups",
+  },
+  posts: {
+    label: "Blog",
+    metaTitle: "Blog et veille technique | Paul Viandier",
+    metaDescription:
+      "Articles de Paul Viandier sur la cybersécurité, les réseaux, Linux, l'actualité technologique et l'astrophysique.",
+    title: "Blog et veille",
+    description: "Articles techniques, veille et vulgarisation scientifique.",
+    categories: {
+      cybersecurity: "Cybersécurité",
+      networking: "Réseaux",
+      linux: "Linux et systèmes",
+      tools: "Outils",
+      vulnerabilities: "Vulnérabilités",
+      news: "Veille",
+      astrophysics: "Astrophysique",
+    } satisfies Record<PublicationCategory<"posts">, string>,
+    back: "Tous les articles",
+  },
+  publications: {
+    filter: "Filtrer par catégorie",
+    all: "Tous",
+    search: "Rechercher",
+    noResults: "Aucun résultat. Essayez un autre mot ou une autre catégorie.",
     readingTime: "min de lecture",
     tableOfContents: "Sommaire",
     closeTableOfContents: "Fermer le sommaire",
-    back: "Tous les write-ups",
     copyCode: "Copier le code",
     codeCopied: "Code copié",
+  },
+  resume: {
+    label: "CV",
+    metaTitle: "CV et recherche d'alternance | Paul Viandier",
+    metaDescription:
+      "CV de Paul Viandier, en recherche d'alternance en systèmes, réseaux et cybersécurité\u00a0: parcours, compétences, projets et coordonnées.",
+    title: "Paul Viandier",
+    goal: "En recherche d'une alternance en systèmes, réseaux et cybersécurité",
+    intro:
+      "En autoformation en cybersécurité, je souhaite préparer le titre TSSR en alternance afin d'acquérir des bases solides en administration des systèmes et des réseaux. Je porte un intérêt particulier à la sécurité offensive.",
+    view: "Voir mon CV",
+    open: "Consulter le CV (PDF)",
+    download: "Télécharger mon CV",
+    otherLanguage: "Le PDF est en anglais.",
+    details: {
+      degree: "Titre visé",
+      rhythm: "Rythme",
+      startDate: "Début",
+      duration: "Durée",
+      location: "Zone géographique",
+      mobility: "Mobilité",
+    } satisfies Record<ApprenticeshipDetail, string>,
+    kinds: { experience: "Expériences professionnelles", education: "Formation" },
+    present: "aujourd'hui",
+    ongoing: "En cours",
+    skills: "Compétences",
+    skillsDescription: "Compétences mises en pratique dans mes projets et mes formations.",
+    technologies: "Technologies",
+    training: "Parcours en ligne et certifications",
+    projects: "Projets principaux",
+    contact: "Profils et coordonnées",
   },
   astrophysics: {
     paragraphs: [
@@ -101,11 +207,15 @@ export const fr = {
     action: "Me contacter",
     bannerTitle: "Et si on en parlait\u00a0?",
     bannerDescription: "Une opportunité, un projet, une simple question\u00a0? Je lis tous les messages.",
+    emailDescription: "Réponse par e-mail",
     channels: {
       email: "E-mail",
       github: "Mes projets et leur code",
       tryHackMe: "Mon parcours d'apprentissage",
-    },
+      hackTheBox: "Mes machines et mes challenges",
+      rootMe: "Mes challenges",
+      linkedIn: "Mon parcours professionnel",
+    } satisfies Record<ProfileId | "email", string>,
     metaTitle: "Contact | Paul Viandier",
     metaDescription:
       "Contacter Paul Viandier par formulaire ou par e-mail, pour une question, un projet ou une opportunité en cybersécurité.",

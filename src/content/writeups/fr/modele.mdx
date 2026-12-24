@@ -4,6 +4,7 @@ description: Un brouillon à copier pour commencer un article. Il n'est visible 
 publishedAt: 2026-12-24
 category: research
 difficulty: easy
+platform: personal
 tags:
   - Modèle
   - MDX
@@ -12,11 +13,19 @@ draft: true
 
 Copiez ce fichier, renommez-le, puis retirez la ligne `draft` de l'en-tête pour publier l'article. Le nom du fichier devient l'adresse de la page.
 
-## Contexte
+## Présentation du laboratoire
 
-Présentez la cible, le périmètre autorisé et l'objectif.
+Présentez la cible et le périmètre autorisé.
 
-## Reconnaissance
+## Objectif
+
+Dites ce que le laboratoire permet d'apprendre.
+
+## Environnement
+
+Listez les machines, les versions et les outils utilisés.
+
+## Méthodologie
 
 Décrivez la démarche, puis montrez la commande et son résultat.
 
@@ -33,9 +42,13 @@ Un tableau aide à résumer les services :
 | 22   | SSH     | Version à jour         |
 | 80   | HTTP    | Application à explorer |
 
-## Exploitation
+## Problématiques rencontrées
 
-Expliquez pourquoi la faille existe avant de montrer comment l'exploiter.
+Racontez les fausses pistes et ce qui a permis d'en sortir.
+
+## Résolution et explications
+
+Expliquez pourquoi la faille existe avant de montrer comment l'exploiter, puis comment la corriger.
 
 ```python
 import requests
@@ -44,8 +57,8 @@ response = requests.get("http://10.10.10.10/status", timeout=5)
 print(response.status_code)
 ```
 
-> Ne publiez jamais de solution pour une machine encore active si la plateforme l'interdit.
+> Ne publiez jamais la solution d'un contenu encore actif, ni un drapeau. Vérifiez les règles de la plateforme avant de publier.
 
-## Remédiation
+## Enseignements retenus
 
-Indiquez comment corriger le problème et comment vérifier la correction.
+Résumez ce que vous referiez, et ce que vous feriez autrement.

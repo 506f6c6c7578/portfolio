@@ -1,0 +1,42 @@
+---
+import { CalendarDays, Clock, Gauge, Server } from "lucide-react";
+import { formatDate } from "@/i18n/dates";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import { getReadingTime, type Publication } from "@/lib/publications";
+
+interface Props {
+  publication: Publication;
+  locale: Locale;
+}
+
+const { publication, locale } = Astro.props;
+const { publishedAt } = publication.data;
+const { publications, writeups } = ui[locale];
+const itemClass = "flex items-center gap-1.5";
+---
+
+<ul class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground">
+  <li class={itemClass}>
+    <CalendarDays className="size-3.5" aria-hidden="true" />
+    <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt, locale)}</time>
+  </li>
+  {
+    publication.collection === "writeups" && (
+      <>
+        <li class={itemClass}>
+          <Server className="size-3.5" aria-hidden="true" />
+          {writeups.platforms[publication.data.platform]}
+        </li>
+        <li class={itemClass}>
+          <Gauge className="size-3.5" aria-hidden="true" />
+          {writeups.difficulties[publication.data.difficulty]}
+        </li>
+      </>
+    )
+  }
+  <li class={itemClass}>
+    <Clock className="size-3.5" aria-hidden="true" />
+    {`${getReadingTime(publication)} ${publications.readingTime}`}
+  </li>
+</ul>

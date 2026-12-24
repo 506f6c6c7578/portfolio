@@ -9,7 +9,7 @@ type Props = HTMLAttributes<"pre">;
 
 const { class: className, style, ...attributes } = Astro.props;
 const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : defaultLocale;
-const { copyCode, codeCopied } = ui[locale].writeups;
+const { copyCode, codeCopied } = ui[locale].publications;
 ---
 
 <div class="not-prose relative my-6">

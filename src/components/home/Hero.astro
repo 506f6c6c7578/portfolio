@@ -1,19 +1,21 @@
 ---
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileUser } from "lucide-react";
 import GithubIcon from "@/assets/github.svg";
 import Starfield from "@/components/home/Starfield.astro";
 import { buttonVariants } from "@/components/ui/button";
-import { site } from "@/config/site";
+import { profiles } from "@/config/profiles";
 import type { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
+import { hasResume } from "@/lib/resume";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { hero, contact } = ui[locale];
+const { hero, contact, resume } = ui[locale];
+const isResumeVisible = await hasResume();
 ---
 
 <div class="relative isolate">
@@ -31,8 +33,19 @@ const { hero, contact } = ui[locale];
         {contact.action}
         <ArrowRight aria-hidden="true" />
       </a>
+      {
+        isResumeVisible && (
+          <a
+            href={localizePath("/cv/", locale)}
+            class={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            <FileUser aria-hidden="true" />
+            {resume.view}
+          </a>
+        )
+      }
       <a
-        href={site.github}
+        href={profiles.github.url}
         target="_blank"
         rel="noopener noreferrer"
         class={buttonVariants({ variant: "outline", size: "lg" })}

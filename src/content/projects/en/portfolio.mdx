@@ -1,0 +1,62 @@
+---
+title: Portfolio
+description: The website you are browsing, bilingual and designed as an application to defend.
+publishedAt: 2026-12-24
+category: development
+tags:
+  - Astro
+  - TypeScript
+  - Tailwind CSS
+  - GSAP
+skills:
+  - Web development
+  - Web application security
+  - Accessibility
+  - Search engine optimization
+repository: https://github.com/506f6c6c7578/portfolio
+featured: true
+---
+
+## Goal
+
+Present a profile and projects on a fast, bilingual website, while applying to the site itself the security principles it talks about.
+
+The starting constraint is simple: reduce what can be attacked. Pages are therefore generated ahead of time, and only the contact form and the 404 page run on the server.
+
+## Architecture
+
+<Flow
+  steps={[
+    { title: "Content", description: "Markdown, MDX and YAML files, validated against a schema on every build." },
+    { title: "Build", description: "Astro generates the pages in French and English, then computes a security policy for each one." },
+    { title: "Node.js server", description: "It serves the pages, adds the security headers and handles the form." },
+    { title: "External services", description: "Cloudflare Turnstile filters bots, Resend delivers the messages." },
+  ]}
+/>
+
+There is no database, no user account and no advertising tracker. Invalid content, such as a missing date or an unknown category, stops the build instead of going live.
+
+## Challenges and solutions
+
+### Keeping a strict policy with an external captcha
+
+The content security policy (CSP) blocks everything that is not explicitly allowed. Turnstile, however, needs to load a script and a frame from another domain.
+
+The permission is only added to the contact page. Every other page keeps the strictest policy.
+
+### Highlighting code without opening up the whole site
+
+Syntax highlighting relies on `style` attributes, which the CSP rejects. The exception only applies to articles that actually contain a code block, and it covers style attributes, never scripts.
+
+### Checking a message before sending it
+
+Browser checks help visitors, but they can be bypassed. The server therefore repeats every verification:
+
+- the length and format of each field;
+- the absence of control characters in single-line fields;
+- the validity of the captcha;
+- the origin and size of the request.
+
+## Limits
+
+Turnstile keeps bots away, but the application does not limit the number of requests itself. That is Cloudflare's job, as explained on the [portfolio hosting](/en/projects/hosting/) page.

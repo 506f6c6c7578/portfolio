@@ -1,5 +1,6 @@
 ---
 import { Copyright } from "lucide-react";
+import { profileList } from "@/config/profiles";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
@@ -13,8 +14,11 @@ const { locale } = Astro.props;
 const { footer } = ui[locale];
 const externalAttributes = { target: "_blank", rel: "noopener noreferrer" };
 const links = [
-  { label: "GitHub", href: site.github, attributes: externalAttributes },
-  { label: "TryHackMe", href: site.tryHackMe, attributes: externalAttributes },
+  ...profileList.map(({ name, url }) => ({
+    label: name,
+    href: url,
+    attributes: externalAttributes,
+  })),
   { label: footer.sourceCode, href: site.repository, attributes: externalAttributes },
   { label: footer.legal, href: localizePath("/legal/", locale), attributes: {} },
   { label: footer.privacy, href: localizePath("/privacy/", locale), attributes: {} },

@@ -12,16 +12,15 @@ export const en: typeof fr = {
   home: {
     title: "Paul Viandier | Offensive security & astrophysics",
     description:
-      "Portfolio of Paul Viandier, training in offensive security: pentesting, red teaming and Active Directory. Projects, tools and a taste for astrophysics.",
+      "Paul Viandier is training in offensive security and looking for an apprenticeship in systems, networks and cybersecurity. Projects, tools, astrophysics.",
   },
   hero: {
     titleLines: ["I look for flaws.", "And for stars."],
     intro:
-      "Paul Viandier, 21. I'm training in offensive security, from pentesting to red teaming, by way of Active Directory. Astrophysics is my other field of exploration.",
+      "My name is Paul Viandier and I'm training in offensive security, from pentesting to red teaming, by way of Active Directory. I'm looking for an apprenticeship in systems, networks and cybersecurity. Astrophysics is my other field of exploration.",
   },
   sections: {
     projects: {
-      label: "Projects",
       title: "Projects",
       description: "I build to understand, and the code is public.",
     },
@@ -30,6 +29,10 @@ export const en: typeof fr = {
       title: "Toolbox",
       description: "The classics of the trade, from reconnaissance to post-exploitation. I know them, and I'm learning to master them.",
     },
+    training: {
+      title: "Training",
+      description: "The paths I have completed and their certificates.",
+    },
     astrophysics: {
       label: "Astrophysics",
       title: "Astrophysics",
@@ -37,12 +40,42 @@ export const en: typeof fr = {
     },
   },
   projects: {
-    portfolio: {
-      name: "Portfolio",
-      description:
-        "The website you are browsing, designed as an application to defend: a strict security policy, a form verified on the server and no advertising trackers.",
-    },
+    label: "Projects",
+    metaTitle: "Projects | Paul Viandier",
+    metaDescription:
+      "Technical projects by Paul Viandier: development, systems, networks, cybersecurity and homelab, with their architecture and challenges.",
+    title: "Projects",
+    description: "Each page covers the goal, the architecture, the challenges and the solutions.",
+    back: "All projects",
+    details: "View the project",
     sourceCode: "View the source code",
+    skills: "Skills practised",
+    categories: {
+      development: "Development",
+      linux: "Linux administration",
+      networking: "Networking",
+      cybersecurity: "Cybersecurity",
+      virtualization: "Virtualization",
+      homelab: "Homelab and infrastructure",
+    },
+  },
+  training: {
+    label: "Training",
+    metaTitle: "Training and certifications | Paul Viandier",
+    metaDescription:
+      "Training completed by Paul Viandier in IT and cybersecurity, with the knowledge gained and the certificates.",
+    title: "Training",
+    description: "My training, the knowledge gained and the certificates obtained.",
+    all: "All training",
+    kinds: {
+      path: "Learning paths",
+      course: "Other training",
+      certification: "Certifications",
+    },
+    completedAt: "Completed on",
+    certificate: "View the certificate",
+    profile: "My profile",
+    preview: "Certificate preview",
   },
   tools: {
     tryHackMe: "My TryHackMe profile",
@@ -74,8 +107,6 @@ export const en: typeof fr = {
       "Offensive security write-ups by Paul Viandier: Active Directory, web, privilege escalation and research.",
     title: "Write-ups",
     description: "The approach matters as much as the result: every step is explained.",
-    filter: "Filter by category",
-    all: "All",
     categories: {
       "active-directory": "Active Directory",
       web: "Web",
@@ -83,12 +114,73 @@ export const en: typeof fr = {
       research: "Research",
     },
     difficulties: { easy: "Easy", medium: "Medium", hard: "Hard", insane: "Insane" },
+    platforms: {
+      tryhackme: "TryHackMe",
+      hackthebox: "Hack The Box",
+      "root-me": "Root-Me",
+      personal: "Personal lab",
+    },
+    back: "All write-ups",
+  },
+  posts: {
+    label: "Blog",
+    metaTitle: "Blog and tech watch | Paul Viandier",
+    metaDescription:
+      "Articles by Paul Viandier about cybersecurity, networks, Linux, technology news and astrophysics.",
+    title: "Blog and tech watch",
+    description: "Technical articles, technology watch and popular science.",
+    categories: {
+      cybersecurity: "Cybersecurity",
+      networking: "Networking",
+      linux: "Linux and systems",
+      tools: "Tools",
+      vulnerabilities: "Vulnerabilities",
+      news: "Tech watch",
+      astrophysics: "Astrophysics",
+    },
+    back: "All articles",
+  },
+  publications: {
+    filter: "Filter by category",
+    all: "All",
+    search: "Search",
+    noResults: "No results. Try another word or another category.",
     readingTime: "min read",
     tableOfContents: "Contents",
     closeTableOfContents: "Close contents",
-    back: "All write-ups",
     copyCode: "Copy code",
     codeCopied: "Code copied",
+  },
+  resume: {
+    label: "CV",
+    metaTitle: "CV and apprenticeship search | Paul Viandier",
+    metaDescription:
+      "CV of Paul Viandier, looking for an apprenticeship in systems, networks and cybersecurity: background, skills, projects and contact details.",
+    title: "Paul Viandier",
+    goal: "Looking for an apprenticeship in systems, networks and cybersecurity",
+    intro:
+      "Currently training myself in cybersecurity, I would like to prepare for the TSSR qualification through an apprenticeship and build solid foundations in systems and network administration. I have a particular interest in offensive security.",
+    view: "View my CV",
+    open: "Open the CV (PDF)",
+    download: "Download my CV",
+    otherLanguage: "The PDF is in French.",
+    details: {
+      degree: "Target qualification",
+      rhythm: "Schedule",
+      startDate: "Start",
+      duration: "Duration",
+      location: "Location",
+      mobility: "Mobility",
+    },
+    kinds: { experience: "Work experience", education: "Education" },
+    present: "present",
+    ongoing: "Ongoing",
+    skills: "Skills",
+    skillsDescription: "Skills put into practice in my projects and training.",
+    technologies: "Technologies",
+    training: "Online training and certifications",
+    projects: "Main projects",
+    contact: "Profiles and contact details",
   },
   astrophysics: {
     paragraphs: [
@@ -103,10 +195,14 @@ export const en: typeof fr = {
     action: "Contact me",
     bannerTitle: "Shall we talk?",
     bannerDescription: "An opportunity, a project, a simple question? I read every message.",
+    emailDescription: "I reply by email",
     channels: {
       email: "Email",
       github: "My projects and their code",
       tryHackMe: "My learning path",
+      hackTheBox: "My machines and challenges",
+      rootMe: "My challenges",
+      linkedIn: "My professional background",
     },
     metaTitle: "Contact | Paul Viandier",
     metaDescription:

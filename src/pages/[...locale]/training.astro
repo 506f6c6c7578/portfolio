@@ -1,0 +1,47 @@
+---
+import TrainingGrid from "@/components/training/TrainingGrid.astro";
+import { trainingKinds } from "@/config/training";
+import type { Locale } from "@/i18n/config";
+import { getLocalePaths } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getTrainings } from "@/lib/training";
+
+export async function getStaticPaths() {
+  return (await getTrainings()).length > 0 ? getLocalePaths() : [];
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { training: copy } = ui[locale];
+const trainings = await getTrainings();
+const groups = trainingKinds
+  .map((kind) => ({ kind, entries: trainings.filter(({ data }) => data.kind === kind) }))
+  .filter(({ entries }) => entries.length > 0);
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  socialImage="training"
+  breadcrumbs={[{ name: copy.label, path: "/training/" }]}
+>
+  <div class="mx-auto max-w-6xl px-6 pt-36 pb-24">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{copy.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">{copy.description}</p>
+    {
+      groups.map(({ kind, entries }) => (
+        <section aria-labelledby={kind} class="mt-16">
+          <h2 id={kind} class="mb-6 text-2xl font-bold tracking-tight">
+            {copy.kinds[kind]}
+          </h2>
+          <TrainingGrid trainings={entries} locale={locale} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

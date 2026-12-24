@@ -1,4 +1,6 @@
 ---
+import { profileList } from "@/config/profiles";
+import type { PublicationCollection } from "@/config/publications";
 import { site } from "@/config/site";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
@@ -7,7 +9,15 @@ import { ui } from "@/i18n/ui";
 export interface ArticleMetadata {
   publishedAt: Date;
   tags: string[];
+  type: "BlogPosting" | "TechArticle";
 }
+
+export interface Breadcrumb {
+  name: string;
+  path: string;
+}
+
+export type SocialImage = PublicationCollection | "cv" | "home" | "training";
 
 interface Props {
   locale: Locale;
@@ -15,15 +25,28 @@ interface Props {
   description: string;
   availableLocales: readonly Locale[];
   article?: ArticleMetadata;
+  breadcrumbs?: Breadcrumb[];
+  socialImage?: SocialImage;
+  isProfile?: boolean;
   isIndexed: boolean;
 }
 
-const { locale, title, description, availableLocales, article, isIndexed } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  availableLocales,
+  article,
+  breadcrumbs = [],
+  socialImage: socialImageName = "home",
+  isProfile = false,
+  isIndexed,
+} = Astro.props;
 const absoluteUrl = (path: string) => new URL(path, site.url).href;
 const alternateUrl = (target: Locale) => absoluteUrl(localizePath(Astro.url.pathname, target));
 
 const canonical = absoluteUrl(Astro.url.pathname);
-const socialImage = absoluteUrl(`/og-${locale}.png`);
+const socialImage = absoluteUrl(`/og/${socialImageName}-${locale}.png`);
 const homeUrl = absoluteUrl("/");
 
 const structuredData = {
@@ -35,7 +58,7 @@ const structuredData = {
       name: site.name,
       alternateName: site.handle,
       url: homeUrl,
-      sameAs: [site.github, site.tryHackMe],
+      sameAs: profileList.map(({ url }) => url),
       knowsAbout: ["Offensive security", "Penetration testing", "Active Directory", "Astrophysics"],
     },
     {
@@ -49,7 +72,7 @@ const structuredData = {
     ...(article
       ? [
           {
-            "@type": "TechArticle",
+            "@type": article.type,
             headline: title,
             description,
             url: canonical,
@@ -58,6 +81,33 @@ const structuredData = {
             datePublished: article.publishedAt.toISOString(),
             keywords: article.tags,
             author: { "@id": `${homeUrl}#person` },
+          },
+        ]
+      : []),
+    ...(isProfile
+      ? [
+          {
+            "@type": "ProfilePage",
+            name: title,
+            description,
+            url: canonical,
+            inLanguage: locale,
+            mainEntity: { "@id": `${homeUrl}#person` },
+          },
+        ]
+      : []),
+    ...(breadcrumbs.length > 0
+      ? [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [{ name: ui[locale].a11y.home, path: "/" }, ...breadcrumbs].map(
+              ({ name, path }, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name,
+                item: absoluteUrl(localizePath(path, locale)),
+              }),
+            ),
           },
         ]
       : []),

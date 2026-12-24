@@ -1,0 +1,21 @@
+---
+import { Badge } from "@/components/ui/badge";
+
+interface Props {
+  skills: string[];
+}
+
+const { skills } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-2">
+  {
+    skills.map((skill) => (
+      <li>
+        <Badge variant="outline" className="px-3 py-1 text-sm whitespace-normal">
+          {skill}
+        </Badge>
+      </li>
+    ))
+  }
+</ul>

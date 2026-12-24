@@ -1,0 +1,13 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import PublicationIndexLayout from "@/layouts/PublicationIndexLayout.astro";
+import { getPublicationIndexPaths } from "@/lib/publications";
+
+export function getStaticPaths() {
+  return getPublicationIndexPaths("posts");
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<PublicationIndexLayout collection="posts" isSearchable {...Astro.props} />

@@ -1,0 +1,160 @@
+---
+import { Download, FileText, Send } from "lucide-react";
+import ContactChannels from "@/components/contact/ContactChannels.astro";
+import PublicationItem from "@/components/publications/PublicationItem.astro";
+import ResumeSection from "@/components/resume/ResumeSection.astro";
+import ResumeTimeline from "@/components/resume/ResumeTimeline.astro";
+import SkillList from "@/components/resume/SkillList.astro";
+import TrainingGrid from "@/components/training/TrainingGrid.astro";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  apprenticeshipDetails,
+  resumeKinds,
+  type ApprenticeshipDetail,
+} from "@/config/resume";
+import type { Locale } from "@/i18n/config";
+import { getLocalePaths, localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getFeaturedProjects } from "@/lib/publications";
+import { getResumeEntries, getResumeFile, getSkills, hasResume } from "@/lib/resume";
+import { getTrainings } from "@/lib/training";
+
+export async function getStaticPaths() {
+  return (await hasResume()) ? getLocalePaths() : [];
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { resume: copy, contact } = ui[locale];
+const file = getResumeFile(locale);
+const [entries, skills, trainings, projects] = await Promise.all([
+  getResumeEntries(),
+  getSkills(locale),
+  getTrainings(),
+  getFeaturedProjects(locale),
+]);
+const timelines = resumeKinds
+  .map((kind) => ({ kind, entries: entries.filter(({ data }) => data.kind === kind) }))
+  .filter(({ entries }) => entries.length > 0);
+const details = Object.entries(apprenticeshipDetails).map(([id, value]) => ({
+  label: copy.details[id as ApprenticeshipDetail],
+  value: value[locale],
+}));
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  socialImage="cv"
+  breadcrumbs={[{ name: copy.label, path: "/cv/" }]}
+  isProfile
+>
+  <div class="mx-auto max-w-6xl px-6 pt-36 pb-24">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{copy.title}</h1>
+    <p class="mt-4 max-w-3xl text-xl text-balance text-primary-bright">{copy.goal}</p>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
+      {copy.intro}
+    </p>
+    {
+      details.length > 0 && (
+        <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {details.map(({ label, value }) => (
+            <div class="rounded-lg border bg-card p-4">
+              <dt class="text-sm text-muted-foreground">{label}</dt>
+              <dd class="mt-1 font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      {
+        file && (
+          <>
+            <a
+              href={file.url}
+              download="cv-paul-viandier.pdf"
+              hreflang={file.language}
+              class={buttonVariants({ size: "lg" })}
+            >
+              <Download aria-hidden="true" />
+              {copy.download}
+            </a>
+            <a
+              href={file.url}
+              target="_blank"
+              rel="noopener"
+              hreflang={file.language}
+              class={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              <FileText aria-hidden="true" />
+              {copy.open}
+            </a>
+          </>
+        )
+      }
+      <a
+        href={localizePath("/contact/", locale)}
+        class={buttonVariants({ variant: "outline", size: "lg" })}
+      >
+        <Send aria-hidden="true" />
+        {contact.action}
+      </a>
+    </div>
+    {
+      file && file.language !== locale && (
+        <p class="mt-4 text-sm text-muted-foreground">{copy.otherLanguage}</p>
+      )
+    }
+
+    {
+      timelines.map(({ kind, entries }) => (
+        <ResumeSection id={kind} title={copy.kinds[kind]}>
+          <ResumeTimeline entries={entries} locale={locale} />
+        </ResumeSection>
+      ))
+    }
+    {
+      skills.topics.length > 0 && (
+        <ResumeSection id="skills" title={copy.skills}>
+          <p class="mb-6 text-muted-foreground">{copy.skillsDescription}</p>
+          <SkillList skills={skills.topics} />
+          {skills.technologies.length > 0 && (
+            <>
+              <h3 class="mt-8 mb-4 text-lg font-semibold">{copy.technologies}</h3>
+              <SkillList skills={skills.technologies} />
+            </>
+          )}
+        </ResumeSection>
+      )
+    }
+    {
+      trainings.length > 0 && (
+        <ResumeSection id="training" title={copy.training}>
+          <TrainingGrid trainings={trainings} locale={locale} />
+        </ResumeSection>
+      )
+    }
+    {
+      projects.length > 0 && (
+        <ResumeSection id="projects" title={copy.projects}>
+          <ul class="-my-6 divide-y">
+            {projects.map((project) => (
+              <li>
+                <PublicationItem publication={project} locale={locale} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        </ResumeSection>
+      )
+    }
+    <ResumeSection id="contact" title={copy.contact}>
+      <ContactChannels locale={locale} class="sm:grid-cols-2 lg:grid-cols-3" />
+    </ResumeSection>
+  </div>
+</BaseLayout>

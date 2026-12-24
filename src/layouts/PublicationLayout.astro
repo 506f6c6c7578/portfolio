@@ -1,0 +1,90 @@
+---
+import { render } from "astro:content";
+import { ArrowLeft } from "lucide-react";
+import CodeBlock from "@/components/content/CodeBlock.astro";
+import Flow from "@/components/content/Flow.astro";
+import Prose from "@/components/content/Prose.astro";
+import PublicationBadges from "@/components/publications/PublicationBadges.astro";
+import PublicationMeta from "@/components/publications/PublicationMeta.astro";
+import TableOfContents from "@/components/publications/TableOfContents.astro";
+import TableOfContentsIsland from "@/components/publications/TableOfContentsIsland.astro";
+import { publicationPaths } from "@/config/publications";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Publication } from "@/lib/publications";
+
+interface Props {
+  locale: Locale;
+  publication: Publication;
+  availableLocales: Locale[];
+}
+
+const { locale, publication, availableLocales } = Astro.props;
+const { collection, body } = publication;
+const { title, description, tags, publishedAt } = publication.data;
+const { back, label } = ui[locale][collection];
+const { tableOfContents } = ui[locale].publications;
+const indexPath = publicationPaths[collection];
+const { Content, headings } = await render(publication);
+
+if (body?.includes("```")) {
+  Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
+}
+
+const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} | ${site.name}`}
+  description={description}
+  availableLocales={availableLocales}
+  socialImage={collection}
+  article={{ publishedAt, tags, type: collection === "posts" ? "BlogPosting" : "TechArticle" }}
+  breadcrumbs={[
+    { name: label, path: indexPath },
+    { name: title, path: Astro.url.pathname },
+  ]}
+>
+  <article class="mx-auto max-w-6xl px-6 pt-36 pb-24">
+    <header class="flex max-w-3xl flex-col items-start gap-5">
+      <a
+        href={localizePath(indexPath, locale)}
+        class="inline-flex min-h-6 items-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        {back}
+      </a>
+      <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">{title}</h1>
+      <p class="text-lg text-pretty text-muted-foreground">{description}</p>
+      <PublicationMeta publication={publication} locale={locale} />
+      <PublicationBadges publication={publication} locale={locale} />
+      <slot name="details" />
+    </header>
+
+    <div class="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 border-t pt-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      {
+        tocHeadings.length > 0 && (
+          <aside class="hidden lg:order-last lg:block">
+            <nav aria-labelledby="toc-title" class="sticky top-28 flex max-h-[calc(100svh-9rem)] flex-col">
+              <h2 id="toc-title" class="mb-3 font-semibold">
+                {tableOfContents}
+              </h2>
+              <TableOfContents headings={tocHeadings} />
+            </nav>
+          </aside>
+        )
+      }
+      <Prose><Content components={{ pre: CodeBlock, Flow }} /></Prose>
+    </div>
+    {tocHeadings.length > 0 && <TableOfContentsIsland headings={tocHeadings} locale={locale} />}
+  </article>
+</BaseLayout>
+
+<script>
+  import "@/scripts/copy-code";
+  import "@/scripts/table-of-contents";
+</script>

@@ -1,0 +1,42 @@
+---
+import type { Locale } from "@/i18n/config";
+import { formatYearOrMonth } from "@/i18n/dates";
+import { ui } from "@/i18n/ui";
+import type { ResumeEntry } from "@/lib/resume";
+
+interface Props {
+  entries: ResumeEntry[];
+  locale: Locale;
+}
+
+const { entries, locale } = Astro.props;
+const { present, ongoing } = ui[locale].resume;
+
+const formatPeriod = ({ startedAt, endedAt }: ResumeEntry["data"]) => {
+  if (!startedAt) return ongoing;
+  const start = formatYearOrMonth(startedAt, locale);
+  if (startedAt === endedAt) return start;
+  return `${start} - ${endedAt ? formatYearOrMonth(endedAt, locale) : present}`;
+};
+---
+
+<ol class="flex flex-col gap-10">
+  {
+    entries.map(({ data }) => (
+      <li class="grid gap-2 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
+        <p class="font-mono text-sm text-muted-foreground md:pt-1">{formatPeriod(data)}</p>
+        <div>
+          <h3 class="text-lg font-semibold">{data.title[locale]}</h3>
+          <p class="text-primary-bright">
+            {[data.organization, data.location].filter(Boolean).join(", ")}
+          </p>
+          {data.description && (
+            <p class="mt-2 max-w-3xl text-pretty text-muted-foreground">
+              {data.description[locale]}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

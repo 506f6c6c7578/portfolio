@@ -1,0 +1,25 @@
+---
+import { ArrowDown } from "lucide-react";
+
+interface Props {
+  steps: { title: string; description: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="not-prose my-8 flex flex-col">
+  {
+    steps.map(({ title, description }, index) => (
+      <li class="flex flex-col">
+        {index > 0 && (
+          <ArrowDown className="my-2 ml-4 size-4 text-secondary" aria-hidden="true" />
+        )}
+        <div class="rounded-lg border bg-card p-4">
+          <p class="font-medium">{title}</p>
+          <p class="mt-1 text-sm text-muted-foreground">{description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

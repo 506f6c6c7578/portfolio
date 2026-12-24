@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Orbit } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ContactBanner from "@/components/home/ContactBanner.astro";
 import GeminiMap from "@/components/home/GeminiMap.astro";
 import Hero from "@/components/home/Hero.astro";
@@ -7,12 +7,18 @@ import { ProjectCard } from "@/components/home/ProjectCard";
 import Section from "@/components/home/Section.astro";
 import SectionHeading from "@/components/home/SectionHeading.astro";
 import { ToolMarquee } from "@/components/home/ToolMarquee";
+import TrainingGrid from "@/components/training/TrainingGrid.astro";
 import { buttonVariants } from "@/components/ui/button";
+import { profiles } from "@/config/profiles";
+import { projectIcons } from "@/config/projects";
+import { publicationPaths } from "@/config/publications";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
-import { getLocalePaths } from "@/i18n/paths";
+import { getLocalePaths, localizePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getFeaturedProjects, getPublicationSlug } from "@/lib/publications";
+import { getTrainings } from "@/lib/training";
 
 export function getStaticPaths() {
   return getLocalePaths();
@@ -23,31 +29,57 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { home, projects, tools, astrophysics } = ui[locale];
+const { home, projects, tools, training, astrophysics } = ui[locale];
+const [featuredProjects, trainings] = await Promise.all([
+  getFeaturedProjects(locale),
+  getTrainings(),
+]);
+const latestTrainings = trainings.slice(0, 3);
+const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between";
 ---
 
 <BaseLayout locale={locale} title={home.title} description={home.description}>
   <Hero locale={locale} />
 
   <Section id="projects">
-    <div data-reveal><SectionHeading id="projects" locale={locale} /></div>
-    <div class="mt-12" data-reveal>
-      <ProjectCard
-        name={projects.portfolio.name}
-        description={projects.portfolio.description}
-        icon={Orbit}
-        stack={["Astro", "TypeScript", "Tailwind CSS", "GSAP"]}
-        sourceUrl={site.repository}
-        sourceLabel={projects.sourceCode}
-      />
+    <div class={sectionHeaderClass} data-reveal>
+      <SectionHeading id="projects" locale={locale} />
+      <a
+        href={localizePath(publicationPaths.projects, locale)}
+        class={buttonVariants({ variant: "outline", size: "lg" })}
+      >
+        {projects.back}
+        <ArrowRight aria-hidden="true" />
+      </a>
     </div>
+    <ul class="mt-12 grid gap-6 lg:grid-cols-2" data-reveal>
+      {
+        featuredProjects.map((project) => (
+          <li>
+            <ProjectCard
+              name={project.data.title}
+              description={project.data.description}
+              icon={projectIcons[project.data.category]}
+              stack={project.data.tags}
+              detailsUrl={localizePath(
+                `${publicationPaths.projects}${getPublicationSlug(project)}/`,
+                locale,
+              )}
+              detailsLabel={projects.details}
+              sourceUrl={project.data.repository}
+              sourceLabel={projects.sourceCode}
+            />
+          </li>
+        ))
+      }
+    </ul>
   </Section>
 
   <Section id="tools">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+    <div class={sectionHeaderClass} data-reveal>
       <SectionHeading id="tools" locale={locale} />
       <a
-        href={site.tryHackMe}
+        href={profiles.tryHackMe.url}
         target="_blank"
         rel="me noopener noreferrer"
         class={buttonVariants({ variant: "outline", size: "lg" })}
@@ -60,6 +92,26 @@ const { home, projects, tools, astrophysics } = ui[locale];
       <ToolMarquee categories={tools.categories} />
     </div>
   </Section>
+
+  {
+    latestTrainings.length > 0 && (
+      <Section id="training">
+        <div class={sectionHeaderClass} data-reveal>
+          <SectionHeading id="training" locale={locale} />
+          <a
+            href={localizePath("/training/", locale)}
+            class={buttonVariants({ variant: "outline", size: "lg" })}
+          >
+            {training.all}
+            <ArrowRight aria-hidden="true" />
+          </a>
+        </div>
+        <div class="mt-12" data-reveal>
+          <TrainingGrid trainings={latestTrainings} locale={locale} />
+        </div>
+      </Section>
+    )
+  }
 
   <Section id="astrophysics">
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16" data-reveal>

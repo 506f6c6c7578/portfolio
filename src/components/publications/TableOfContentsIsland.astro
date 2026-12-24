@@ -2,7 +2,7 @@
 import type { MarkdownHeading } from "astro";
 import { X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import TableOfContents from "@/components/writeups/TableOfContents.astro";
+import TableOfContents from "@/components/publications/TableOfContents.astro";
 import type { Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 
@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { headings, locale } = Astro.props;
-const { tableOfContents, closeTableOfContents } = ui[locale].writeups;
+const { tableOfContents, closeTableOfContents } = ui[locale].publications;
 ---
 
 <button

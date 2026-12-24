@@ -1,0 +1,62 @@
+---
+title: Portfolio
+description: Le site que vous parcourez, bilingue et pensé comme une application à défendre.
+publishedAt: 2026-12-24
+category: development
+tags:
+  - Astro
+  - TypeScript
+  - Tailwind CSS
+  - GSAP
+skills:
+  - Développement web
+  - Sécurité des applications web
+  - Accessibilité
+  - Référencement naturel
+repository: https://github.com/506f6c6c7578/portfolio
+featured: true
+---
+
+## Objectif
+
+Présenter un profil et des projets sur un site rapide et bilingue, tout en appliquant au site lui-même les principes de sécurité qu'il met en avant.
+
+La contrainte de départ est simple&nbsp;: réduire ce qui peut être attaqué. Les pages sont donc générées à l'avance, et seuls le formulaire de contact et la page 404 s'exécutent sur le serveur.
+
+## Architecture
+
+<Flow
+  steps={[
+    { title: "Contenu", description: "Des fichiers Markdown, MDX et YAML, validés par un schéma à chaque construction." },
+    { title: "Construction", description: "Astro génère les pages en français et en anglais, puis calcule la politique de sécurité de chacune." },
+    { title: "Serveur Node.js", description: "Il distribue les pages, ajoute les en-têtes de sécurité et traite le formulaire." },
+    { title: "Services externes", description: "Cloudflare Turnstile filtre les robots, Resend achemine les messages." },
+  ]}
+/>
+
+Il n'y a ni base de données, ni compte utilisateur, ni traceur publicitaire. Un contenu invalide, comme une date absente ou une catégorie inconnue, interrompt la construction au lieu d'arriver en ligne.
+
+## Difficultés et solutions
+
+### Garder une politique stricte avec un captcha externe
+
+La politique de sécurité du contenu (CSP) bloque par défaut tout ce qui n'est pas explicitement autorisé. Turnstile a pourtant besoin de charger un script et un cadre depuis un autre domaine.
+
+L'autorisation est ajoutée uniquement sur la page de contact. Toutes les autres pages conservent la politique la plus stricte.
+
+### Colorer le code sans ouvrir tout le site
+
+La coloration syntaxique repose sur des attributs `style`, que la CSP refuse. L'exception ne s'applique qu'aux articles qui contiennent réellement un bloc de code, et elle concerne les attributs de style, jamais les scripts.
+
+### Vérifier un message avant de l'envoyer
+
+Les contrôles du navigateur aident le visiteur, mais ils se contournent. Le serveur reprend donc toutes les vérifications&nbsp;:
+
+- la longueur et le format de chaque champ ;
+- l'absence de caractères de contrôle dans les champs d'une seule ligne ;
+- la validité du captcha ;
+- l'origine et la taille de la requête.
+
+## Limites
+
+Turnstile écarte les robots, mais l'application ne limite pas elle-même le nombre de requêtes. Ce rôle revient à Cloudflare, comme l'explique la fiche sur [l'hébergement du portfolio](/projects/hosting/).

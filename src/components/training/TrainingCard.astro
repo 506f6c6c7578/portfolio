@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight, FileCheck, GraduationCap } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { profiles } from "@/config/profiles";
+import type { Locale } from "@/i18n/config";
+import { formatDate } from "@/i18n/dates";
+import { ui } from "@/i18n/ui";
+import { getCertificateUrl, type Training } from "@/lib/training";
+
+interface Props {
+  training: Training;
+  locale: Locale;
+}
+
+const { training, locale } = Astro.props;
+const { title, provider, completedAt, description, preview, profile } = training.data;
+const copy = ui[locale].training;
+const certificateUrl = getCertificateUrl(training);
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors hover:border-primary">
+  <div class="flex aspect-video items-center justify-center overflow-hidden border-b bg-accent">
+    {
+      preview ? (
+        <Image
+          src={preview}
+          alt={`${copy.preview} ${title}`}
+          width={640}
+          densities={[1, 2]}
+          class="size-full bg-white object-cover object-top"
+        />
+      ) : (
+        <GraduationCap className="size-12 text-primary-bright" aria-hidden="true" />
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <p class="text-sm text-muted-foreground">{provider}</p>
+    <h3 class="text-xl font-semibold tracking-tight">{title}</h3>
+    {
+      completedAt && (
+        <p class="font-mono text-xs text-muted-foreground">
+          {`${copy.completedAt} `}
+          <time datetime={completedAt.toISOString()}>{formatDate(completedAt, locale)}</time>
+        </p>
+      )
+    }
+    <p class="text-pretty text-muted-foreground">{description[locale]}</p>
+    <div class="mt-auto flex flex-wrap gap-2 pt-3">
+      {
+        certificateUrl && (
+          <a
+            href={certificateUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${copy.certificate} ${title} (PDF)`}
+            class={buttonVariants()}
+          >
+            <FileCheck aria-hidden="true" />
+            {copy.certificate}
+          </a>
+        )
+      }
+      {
+        profile && (
+          <a
+            href={profiles[profile].url}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={`${copy.profile} ${profiles[profile].name}`}
+            class={buttonVariants({ variant: "outline" })}
+          >
+            {copy.profile}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

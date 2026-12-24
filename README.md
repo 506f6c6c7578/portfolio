@@ -41,24 +41,93 @@ Le site est disponible sur `http://localhost:4321`.
 
 En local, utilisez les [clés de test de Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/). Elles acceptent toutes les requêtes et ne doivent jamais servir en production.
 
-## Publier un write-up
+## Ajouter du contenu
 
-1. Copiez `src/content/writeups/fr/modele.mdx` dans le même dossier. Le nom du fichier devient l'adresse de l'article.
-2. Remplissez l'en-tête :
+Une rubrique apparaît dans le menu dès qu'elle contient un élément publié. Tant que `draft: true` est présent, l'élément n'est visible qu'avec `pnpm dev`. Un champ invalide ou un certificat manquant interrompt la construction.
 
-   | Champ         | Valeurs                                          |
-   | ------------- | ------------------------------------------------ |
-   | `title`       | 80 caractères au maximum                         |
-   | `description` | 160 caractères au maximum                        |
-   | `publishedAt` | Date au format `AAAA-MM-JJ`                      |
-   | `category`    | `active-directory`, `web`, `privesc`, `research` |
-   | `difficulty`  | `easy`, `medium`, `hard`, `insane`               |
-   | `tags`        | Liste libre                                      |
-   | `draft`       | `true` pour garder l'article hors production     |
+### CV
 
-3. Retirez `draft: true` pour publier.
+Déposez le fichier dans `src/assets/cv/`, sous le nom `paul-viandier-fr.pdf` ou `paul-viandier-en.pdf`. Pour l'actualiser, remplacez-le. Si une seule langue existe, les deux versions du site utilisent ce fichier.
 
-Pour traduire un article, créez un fichier du même nom dans `src/content/writeups/en`. La rubrique apparaît dans le menu d'une langue dès qu'elle contient un article publié.
+La page `/cv/` reprend automatiquement les formations et les projets mis en avant. Complétez-la avec :
+
+- `src/content/resume/` : un fichier `.yaml` par expérience ou formation, comme dans l'exemple ci-dessous ;
+- `apprenticeshipDetails` dans [src/config/resume.ts](src/config/resume.ts) : titre visé, rythme, début, durée, zone géographique et mobilité.
+
+```yaml
+kind: experience
+title:
+  fr: Intitulé du poste
+  en: Job title
+organization: Entreprise
+location: Ville
+startedAt: 2025-01
+endedAt: 2025-06
+description:
+  fr: Les missions réalisées.
+  en: The work done.
+```
+
+Pour une formation, utilisez `kind: education`. Les dates s'écrivent `AAAA-MM` ou `AAAA`. Elles sont facultatives, comme le lieu et la description. Une entrée sans `startedAt` s'affiche en premier, avec la mention « En cours ». Sans `endedAt`, la période se termine par « aujourd'hui ».
+
+Le dépôt est public et conserve son historique. Avant d'ajouter un PDF, retirez-en l'adresse postale, le téléphone, la date de naissance et les métadonnées inutiles.
+
+### Formation ou certification
+
+Dans `src/content/training/`, créez deux fichiers du même nom : `ma-formation.yaml` et `ma-formation.pdf`.
+
+| Champ         | Valeurs                                                         |
+| ------------- | --------------------------------------------------------------- |
+| `title`       | Nom de la formation                                             |
+| `provider`    | Organisme                                                       |
+| `kind`        | `path` (parcours), `course` (formation) ou `certification`      |
+| `completedAt` | Date au format `AAAA-MM-JJ`, obligatoire pour publier           |
+| `description` | Connaissances acquises, en `fr` et en `en`                      |
+| `skills`      | Compétences reprises sur la page CV, en `fr` et en `en`         |
+| `preview`     | Image d'aperçu facultative, par exemple `./ma-formation.png`    |
+| `profile`     | `tryHackMe` pour afficher le lien vers le profil, sinon rien    |
+
+Sous macOS, cette commande crée l'aperçu à partir de la première page du certificat :
+
+```bash
+qlmanage -t -s 1300 -o . ma-formation.pdf && mv ma-formation.pdf.png ma-formation.png
+```
+
+### Projet, write-up ou article
+
+Créez un fichier `.mdx` dans `src/content/projects/fr`, `writeups/fr` ou `posts/fr`. Son nom devient l'adresse de la page. Pour le traduire, créez un fichier du même nom dans le dossier `en`.
+
+| Champ         | Valeurs                                            |
+| ------------- | -------------------------------------------------- |
+| `title`       | 80 caractères au maximum                           |
+| `description` | 160 caractères au maximum                          |
+| `publishedAt` | Date au format `AAAA-MM-JJ`                        |
+| `category`    | Voir [publications.ts](src/config/publications.ts) |
+| `tags`        | Liste libre, les technologies pour un projet       |
+| `draft`       | `true` pour garder la page hors production         |
+
+Champs propres aux projets :
+
+| Champ        | Valeurs                                                     |
+| ------------ | ----------------------------------------------------------- |
+| `skills`     | Compétences travaillées                                     |
+| `repository` | Adresse HTTPS du dépôt, facultative                         |
+| `featured`   | `true` pour afficher le projet sur l'accueil et la page CV  |
+
+Champs propres aux write-ups :
+
+| Champ        | Valeurs                                            |
+| ------------ | -------------------------------------------------- |
+| `difficulty` | `easy`, `medium`, `hard`, `insane`                 |
+| `platform`   | `tryhackme`, `hackthebox`, `root-me` ou `personal` |
+
+Le composant `<Flow steps={[{ title: "...", description: "..." }]} />` dessine un schéma d'architecture dans ces pages.
+
+Avant de publier un write-up, vérifiez les règles de la plateforme. [TryHackMe](https://tryhackme.com/legal/acceptable-use-policy) et [Hack The Box](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines) interdisent les solutions des contenus encore actifs. Ne publiez jamais d'adresse IP sensible, de clé ou de mot de passe.
+
+### Profil
+
+Ajoutez une entrée dans [src/config/profiles.ts](src/config/profiles.ts). Le profil apparaît alors sur les pages Contact et CV, dans le pied de page et dans les données destinées aux moteurs de recherche.
 
 ## Déployer avec Dokploy
 
@@ -119,7 +188,7 @@ Une personne qui connaît l'adresse IP du serveur peut contourner Cloudflare, do
 La politique de sécurité du contenu (CSP) est générée à la construction. Elle n'autorise que les scripts et les styles du site, avec deux exceptions :
 
 - la page de contact peut charger Turnstile ;
-- les write-ups acceptent les attributs `style`, nécessaires à la coloration du code. Astro affiche un avertissement à ce sujet pendant la construction, il est attendu.
+- les pages contenant un bloc de code acceptent les attributs `style`, nécessaires à sa coloration. Astro affiche un avertissement à ce sujet pendant la construction, il est attendu.
 
 Le formulaire valide les champs côté serveur, vérifie le captcha et l'origine de la requête, et refuse les envois de plus de 64 Ko.
 
@@ -130,11 +199,11 @@ server.mjs      Serveur de production et en-têtes de sécurité
 src/
   actions/      Traitement du formulaire côté serveur
   components/   Composants Astro et React
-  config/       Informations du site, outils et limites du formulaire
-  content/      Write-ups, mentions légales et confidentialité
+  config/       Informations du site, profils, catégories et limites du formulaire
+  content/      Projets, write-ups, articles, formations, parcours et pages légales
   i18n/         Traductions et adresses par langue
   layouts/      Structure commune des pages
-  lib/          Envoi des e-mails, captcha et lecture des write-ups
+  lib/          Envoi des e-mails, captcha, navigation et lecture des contenus
   pages/        Routes
   scripts/      Interactions côté navigateur
   styles/       Thème et styles globaux

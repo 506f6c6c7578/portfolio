@@ -5,6 +5,7 @@ import Logo from "@/assets/logo.svg";
 import LanguageLink from "@/components/layout/LanguageLink.astro";
 import NavLinks from "@/components/layout/NavLinks.astro";
 import { buttonVariants } from "@/components/ui/button";
+import { profiles } from "@/config/profiles";
 import { site } from "@/config/site";
 import { locales, type Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
@@ -42,7 +43,7 @@ const otherLocales = locales.filter((target) => target !== locale);
         <LanguageLink locale={target} isAvailable={availableLocales.includes(target)} />
       ))}
       <a
-        href={site.github}
+        href={profiles.github.url}
         target="_blank"
         rel="me noopener noreferrer"
         aria-label="GitHub"

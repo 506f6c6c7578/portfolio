@@ -1,100 +1,13 @@
 ---
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import WriteupMeta from "@/components/writeups/WriteupMeta.astro";
-import { writeupCategories } from "@/config/writeups";
-import type { Locale } from "@/i18n/config";
-import { getLocaleParam, localizePath } from "@/i18n/paths";
-import { ui } from "@/i18n/ui";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getWriteupsByLocale, getWriteupSlug, type Writeup } from "@/lib/writeups";
+import type { InferGetStaticPropsType } from "astro";
+import PublicationIndexLayout from "@/layouts/PublicationIndexLayout.astro";
+import { getPublicationIndexPaths } from "@/lib/publications";
 
-export async function getStaticPaths() {
-  const publishedLocales = (await getWriteupsByLocale()).filter(
-    ({ writeups }) => writeups.length > 0,
-  );
-  const availableLocales = publishedLocales.map(({ locale }) => locale);
-  return publishedLocales.map(({ locale, writeups }) => ({
-    params: { locale: getLocaleParam(locale) },
-    props: { locale, writeups, availableLocales },
-  }));
+export function getStaticPaths() {
+  return getPublicationIndexPaths("writeups");
 }
 
-interface Props {
-  locale: Locale;
-  writeups: Writeup[];
-  availableLocales: Locale[];
-}
-
-const { locale, writeups, availableLocales } = Astro.props;
-const copy = ui[locale].writeups;
-const usedCategories = writeupCategories.filter((category) =>
-  writeups.some(({ data }) => data.category === category),
-);
-const filters = [
-  { value: "", label: copy.all },
-  ...usedCategories.map((category) => ({ value: category, label: copy.categories[category] })),
-];
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 ---
 
-<BaseLayout
-  locale={locale}
-  title={copy.metaTitle}
-  description={copy.metaDescription}
-  availableLocales={availableLocales}
->
-  <div class="mx-auto max-w-6xl px-6 pt-36 pb-24">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{copy.title}</h1>
-    <p class="mt-4 text-lg text-muted-foreground">{copy.description}</p>
-
-    <div role="group" aria-label={copy.filter} class="mt-10 flex flex-wrap gap-2">
-      {
-        filters.map(({ value, label }) => (
-          <button
-            type="button"
-            data-filter
-            value={value}
-            aria-pressed={value === "" ? "true" : "false"}
-            class={buttonVariants({
-              variant: "outline",
-              className: "aria-pressed:border-primary aria-pressed:bg-accent",
-            })}
-          >
-            {label}
-          </button>
-        ))
-      }
-    </div>
-
-    <ul class="mt-8 border-b">
-      {
-        writeups.map((writeup) => (
-          <li data-category={writeup.data.category} class="border-t">
-            <article class="group relative flex flex-col gap-3 py-6">
-              <WriteupMeta writeup={writeup} locale={locale} />
-              <h2 class="text-xl font-semibold tracking-tight transition-colors group-hover:text-primary-bright">
-                <a
-                  href={localizePath(`/writeups/${getWriteupSlug(writeup)}/`, locale)}
-                  class="rounded-sm after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  {writeup.data.title}
-                </a>
-              </h2>
-              <p class="max-w-3xl text-muted-foreground">{writeup.data.description}</p>
-              <div class="flex flex-wrap gap-2 font-mono">
-                <Badge>{copy.categories[writeup.data.category]}</Badge>
-                {writeup.data.tags.map((tag) => (
-                  <Badge variant="outline">{tag}</Badge>
-                ))}
-              </div>
-            </article>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</BaseLayout>
-
-<script>
-  import "@/scripts/writeup-filter";
-</script>
+<PublicationIndexLayout collection="writeups" isSearchable {...Astro.props} />

@@ -2,7 +2,11 @@
 import { Font } from "astro:assets";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
-import Seo, { type ArticleMetadata } from "@/components/seo/Seo.astro";
+import Seo, {
+  type ArticleMetadata,
+  type Breadcrumb,
+  type SocialImage,
+} from "@/components/seo/Seo.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { locales, type Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -14,6 +18,9 @@ interface Props {
   description: string;
   availableLocales?: readonly Locale[];
   article?: ArticleMetadata;
+  breadcrumbs?: Breadcrumb[];
+  socialImage?: SocialImage;
+  isProfile?: boolean;
   isIndexed?: boolean;
 }
 
@@ -23,6 +30,9 @@ const {
   description,
   availableLocales = locales,
   article,
+  breadcrumbs,
+  socialImage,
+  isProfile,
   isIndexed = true,
 } = Astro.props;
 ---
@@ -42,6 +52,9 @@ const {
       description={description}
       availableLocales={availableLocales}
       article={article}
+      breadcrumbs={breadcrumbs}
+      socialImage={socialImage}
+      isProfile={isProfile}
       isIndexed={isIndexed}
     />
   </head>

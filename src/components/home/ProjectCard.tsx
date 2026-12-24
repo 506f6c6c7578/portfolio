@@ -1,4 +1,4 @@
-import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -15,7 +15,9 @@ interface ProjectCardProps {
   description: string;
   icon: LucideIcon;
   stack: string[];
-  sourceUrl: string;
+  detailsUrl: string;
+  detailsLabel: string;
+  sourceUrl?: string;
   sourceLabel: string;
 }
 
@@ -24,11 +26,13 @@ export function ProjectCard({
   description,
   icon: Icon,
   stack,
+  detailsUrl,
+  detailsLabel,
   sourceUrl,
   sourceLabel,
 }: ProjectCardProps) {
   return (
-    <Card className="transition-colors hover:border-primary">
+    <Card className="h-full transition-colors hover:border-primary">
       <CardHeader>
         <Icon className="mb-4 size-6 text-primary-bright" aria-hidden="true" />
         <CardTitle className="text-xl">
@@ -47,16 +51,27 @@ export function ProjectCard({
           ))}
         </ul>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="mt-auto flex-wrap gap-3">
         <a
-          href={sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants({ variant: "outline" })}
+          href={detailsUrl}
+          aria-label={`${detailsLabel} ${name}`}
+          className={buttonVariants()}
         >
-          {sourceLabel}
-          <ArrowUpRight aria-hidden="true" />
+          {detailsLabel}
+          <ArrowRight aria-hidden="true" />
         </a>
+        {sourceUrl && (
+          <a
+            href={sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${sourceLabel} ${name}`}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            {sourceLabel}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        )}
       </CardFooter>
     </Card>
   );

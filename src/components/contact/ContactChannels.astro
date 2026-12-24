@@ -1,6 +1,6 @@
 ---
-import { ArrowUpRight, Mail, SquareTerminal } from "lucide-react";
-import GithubIcon from "@/assets/github.svg";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { profileList } from "@/config/profiles";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -11,49 +11,45 @@ interface Props {
 }
 
 const { locale, class: className } = Astro.props;
-const { channels } = ui[locale].contact;
+const { channels, emailDescription } = ui[locale].contact;
 const profileAttributes = { target: "_blank", rel: "me noopener noreferrer" };
 
 const links = [
   {
     icon: Mail,
     title: channels.email,
-    description: site.email,
+    identifier: site.email,
+    description: emailDescription,
     href: `mailto:${site.email}`,
     attributes: {},
   },
-  {
-    icon: GithubIcon,
-    title: "GitHub",
-    description: channels.github,
-    href: site.github,
+  ...profileList.map(({ id, icon, name, username, url }) => ({
+    icon,
+    title: name,
+    identifier: username,
+    description: channels[id],
+    href: url,
     attributes: profileAttributes,
-  },
-  {
-    icon: SquareTerminal,
-    title: "TryHackMe",
-    description: channels.tryHackMe,
-    href: site.tryHackMe,
-    attributes: profileAttributes,
-  },
+  })),
 ];
 ---
 
 <ul class:list={["grid gap-4 text-left", className]}>
   {
-    links.map(({ icon: Icon, title, description, href, attributes }) => (
+    links.map(({ icon: Icon, title, identifier, description, href, attributes }) => (
       <li>
         <a
           href={href}
           {...attributes}
-          class="group flex items-center gap-4 rounded-lg border bg-card p-4 transition-colors hover:border-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+          class="group flex h-full items-center gap-4 rounded-lg border bg-card p-4 transition-colors hover:border-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
         >
           <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent text-primary-bright [&_svg]:size-5">
             <Icon aria-hidden="true" />
           </span>
           <span class="min-w-0 flex-1">
             <span class="block font-medium">{title}</span>
-            <span class="block text-sm wrap-anywhere text-muted-foreground">{description}</span>
+            <span class="block text-sm wrap-anywhere text-muted-foreground">{identifier}</span>
+            <span class="block text-sm text-muted-foreground">{description}</span>
           </span>
           <ArrowUpRight
             className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"

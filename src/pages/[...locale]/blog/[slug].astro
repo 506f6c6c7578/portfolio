@@ -1,0 +1,13 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import PublicationLayout from "@/layouts/PublicationLayout.astro";
+import { getPublicationPaths } from "@/lib/publications";
+
+export function getStaticPaths() {
+  return getPublicationPaths("posts");
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<PublicationLayout {...Astro.props} />

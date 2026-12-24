@@ -1,0 +1,63 @@
+---
+title: Hébergement du portfolio
+description: Le déploiement de ce site dans un conteneur aux droits réduits, derrière Traefik et Cloudflare.
+publishedAt: 2026-12-24
+category: homelab
+tags:
+  - Docker
+  - Dokploy
+  - Traefik
+  - Cloudflare
+skills:
+  - Conteneurisation
+  - Reverse proxy et HTTPS
+  - Durcissement d'un service
+repository: https://github.com/506f6c6c7578/portfolio
+featured: true
+---
+
+## Objectif
+
+Héberger ce site sur un serveur privé virtuel (VPS), avec un déploiement reproductible et un conteneur qui limite les dégâts en cas de compromission.
+
+## Architecture
+
+<Flow
+  steps={[
+    { title: "Cloudflare", description: "Reçoit les visiteurs, chiffre la connexion et limite le nombre de requêtes sur le formulaire." },
+    { title: "Traefik", description: "Reverse proxy géré par Dokploy, il transmet les requêtes au bon conteneur." },
+    { title: "Conteneur", description: "Le serveur Node.js du site, sans port exposé directement sur la machine." },
+  ]}
+/>
+
+Dokploy construit l'image à partir du dépôt Git, puis lance le service décrit dans le fichier Compose. L'image est construite en deux étapes&nbsp;: les outils de construction restent dans la première, et seuls le site et son serveur passent dans la seconde.
+
+## Réduire les droits du conteneur
+
+Un service web n'a pas besoin d'écrire sur son disque ni d'administrer la machine. Le fichier Compose retire donc ces possibilités&nbsp;:
+
+```yaml
+read_only: true
+cap_drop:
+  - ALL
+security_opt:
+  - no-new-privileges:true
+```
+
+Le processus s'exécute aussi avec un utilisateur sans privilèges. Une vérification régulière permet à Docker de détecter un service qui ne répond plus.
+
+## Difficultés et solutions
+
+### Reconnaître l'origine d'une requête derrière un proxy
+
+L'application refuse les formulaires envoyés depuis un autre site. Derrière un proxy, elle reçoit pourtant une requête HTTP interne, dont l'adresse ne correspond plus à celle du navigateur.
+
+Traefik transmet l'adresse d'origine dans des en-têtes dédiés. L'application ne leur fait confiance que pour le domaine du site, en HTTPS. Le chiffrement doit donc aussi être actif entre Cloudflare et le serveur, avec le mode Full (strict).
+
+### Limiter les requêtes sans lire les adresses IP
+
+L'application ne lit pas l'adresse IP des visiteurs. La limite de requêtes est placée chez Cloudflare, qui voit la véritable adresse avant Traefik.
+
+## Limites
+
+Si l'adresse du serveur est connue, il est possible de contourner Cloudflare. La parade consiste à n'accepter que les adresses de Cloudflare dans le pare-feu de l'hébergeur. Un pare-feu local comme UFW ne suffit pas, car Docker publie ses ports en le contournant.

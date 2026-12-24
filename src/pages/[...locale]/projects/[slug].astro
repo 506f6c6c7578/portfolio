@@ -1,0 +1,45 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { ArrowUpRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { ui } from "@/i18n/ui";
+import PublicationLayout from "@/layouts/PublicationLayout.astro";
+import { getPublicationPaths } from "@/lib/publications";
+
+export function getStaticPaths() {
+  return getPublicationPaths("projects");
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { locale, publication } = Astro.props;
+const { skills, repository } = publication.data;
+const copy = ui[locale].projects;
+---
+
+<PublicationLayout {...Astro.props}>
+  <Fragment slot="details">
+    {
+      skills.length > 0 && (
+        <p class="text-muted-foreground">
+          <span class="font-medium text-foreground">{copy.skills}</span>
+          <br />
+          {skills.join(", ")}
+        </p>
+      )
+    }
+    {
+      repository && (
+        <a
+          href={repository}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={buttonVariants({ variant: "outline", size: "lg" })}
+        >
+          {copy.sourceCode}
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      )
+    }
+  </Fragment>
+</PublicationLayout>

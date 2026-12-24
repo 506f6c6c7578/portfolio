@@ -1,0 +1,120 @@
+---
+import { Search } from "lucide-react";
+import PublicationItem from "@/components/publications/PublicationItem.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { publicationPaths, type PublicationCollection } from "@/config/publications";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCategoryLabel, type Publication } from "@/lib/publications";
+import { normalizeSearchText } from "@/lib/search";
+
+interface Props {
+  collection: PublicationCollection;
+  locale: Locale;
+  publications: Publication[];
+  availableLocales: Locale[];
+  isSearchable?: boolean;
+}
+
+const { collection, locale, publications, availableLocales, isSearchable = false } = Astro.props;
+const { title, description, label, metaTitle, metaDescription } = ui[locale][collection];
+const copy = ui[locale].publications;
+
+const categories = new Map(
+  publications.map((publication) => [
+    publication.data.category,
+    getCategoryLabel(publication, locale),
+  ]),
+);
+const filters = [
+  { value: "", label: copy.all },
+  ...[...categories].map(([value, label]) => ({ value, label })),
+];
+const getSearchText = (publication: Publication) =>
+  normalizeSearchText(
+    [
+      publication.data.title,
+      publication.data.description,
+      getCategoryLabel(publication, locale),
+      ...publication.data.tags,
+    ].join(" "),
+  );
+---
+
+<BaseLayout
+  locale={locale}
+  title={metaTitle}
+  description={metaDescription}
+  availableLocales={availableLocales}
+  socialImage={collection}
+  breadcrumbs={[{ name: label, path: publicationPaths[collection] }]}
+>
+  <div class="mx-auto max-w-6xl px-6 pt-36 pb-24">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground">{description}</p>
+
+    <div class="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {
+        categories.size > 1 && (
+          <div role="group" aria-label={copy.filter} class="flex flex-wrap gap-2">
+            {filters.map(({ value, label }) => (
+              <button
+                type="button"
+                data-filter
+                value={value}
+                aria-pressed={value === "" ? "true" : "false"}
+                class={buttonVariants({
+                  variant: "outline",
+                  className: "aria-pressed:border-primary aria-pressed:bg-accent",
+                })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      {
+        isSearchable && (
+          <search class="relative w-full lg:max-w-xs">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              data-search-input
+              aria-label={copy.search}
+              placeholder={copy.search}
+              autoComplete="off"
+              className="h-11 pl-9"
+            />
+          </search>
+        )
+      }
+    </div>
+
+    <ul class="mt-8 border-b">
+      {
+        publications.map((publication) => (
+          <li
+            data-category={publication.data.category}
+            data-search={getSearchText(publication)}
+            class="border-t"
+          >
+            <PublicationItem publication={publication} locale={locale} />
+          </li>
+        ))
+      }
+    </ul>
+    <div role="status">
+      <p data-no-results hidden class="mt-8 text-muted-foreground">{copy.noResults}</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import "@/scripts/publication-filter";
+</script>
