@@ -1,0 +1,112 @@
+---
+import type { MarkdownHeading } from "astro";
+import { X } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import TableOfContents from "@/components/writeups/TableOfContents.astro";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  headings: MarkdownHeading[];
+  locale: Locale;
+}
+
+const { headings, locale } = Astro.props;
+const { tableOfContents, closeTableOfContents } = ui[locale].writeups;
+---
+
+<button
+  type="button"
+  popovertarget="toc-panel"
+  class="sticky bottom-6 z-40 mx-auto mt-12 flex h-13 w-70 cursor-pointer items-center gap-3 rounded-full border border-input bg-popover px-5 text-sm font-medium text-popover-foreground shadow-2xl shadow-black outline-none focus-visible:ring-[3px] focus-visible:ring-ring lg:hidden"
+>
+  <span class="size-2 shrink-0 rounded-full bg-primary-bright" aria-hidden="true"></span>
+  <span class="sr-only">{tableOfContents}</span>
+  <span class="min-w-0 flex-1 overflow-hidden text-left">
+    <span data-toc-label class="block truncate">{headings[0]?.text}</span>
+  </span>
+  <svg viewBox="0 0 24 24" fill="none" class="size-6 shrink-0 -rotate-90" stroke-width="2.5" aria-hidden="true">
+    <circle cx="12" cy="12" r="10.5" class="stroke-border"></circle>
+    <circle
+      data-toc-progress
+      cx="12"
+      cy="12"
+      r="10.5"
+      pathLength="100"
+      stroke-dasharray="100"
+      stroke-dashoffset="100"
+      class="stroke-primary-bright"></circle>
+  </svg>
+</button>
+
+<nav
+  id="toc-panel"
+  popover
+  aria-labelledby="toc-panel-title"
+  class="toc-panel inset-x-0 top-auto bottom-6 mx-auto my-0 max-h-[min(25rem,70svh)] w-85 max-w-[calc(100vw-2rem)] flex-col rounded-3xl border border-input bg-popover px-5 pb-5 text-popover-foreground open:flex lg:hidden"
+>
+  <div class="flex shrink-0 items-center justify-between pt-3 pb-2">
+    <h2 id="toc-panel-title" class="font-semibold">{tableOfContents}</h2>
+    <button
+      type="button"
+      popovertarget="toc-panel"
+      popovertargetaction="hide"
+      aria-label={closeTableOfContents}
+      class={buttonVariants({ variant: "ghost", size: "icon-lg", className: "-mr-2 rounded-full" })}
+    >
+      <X className="size-5" aria-hidden="true" />
+    </button>
+  </div>
+  <TableOfContents headings={headings} />
+</nav>
+
+<style>
+  .toc-panel {
+    --toc-duration: 350ms;
+
+    opacity: 0;
+    clip-path: inset(calc(100% - 3.25rem) calc(50% - 8.75rem) 0 round 1.625rem);
+    transition:
+      clip-path var(--toc-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 120ms ease-out,
+      display var(--toc-duration) allow-discrete,
+      overlay var(--toc-duration) allow-discrete;
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0.5);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition:
+        opacity var(--toc-duration) ease-out,
+        display var(--toc-duration) allow-discrete,
+        overlay var(--toc-duration) allow-discrete;
+    }
+
+    &:popover-open {
+      opacity: 1;
+      clip-path: inset(0 round 1.5rem);
+
+      &::backdrop {
+        opacity: 1;
+      }
+    }
+  }
+
+  @starting-style {
+    .toc-panel:popover-open {
+      opacity: 0;
+      clip-path: inset(calc(100% - 3.25rem) calc(50% - 8.75rem) 0 round 1.625rem);
+    }
+
+    .toc-panel:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-panel,
+    .toc-panel::backdrop {
+      transition: none;
+    }
+  }
+</style>
