@@ -1,0 +1,25 @@
+---
+import { sectionIcons, type SectionId } from "@/config/sections";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  id: SectionId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const { title, description } = ui[locale].sections[id];
+const Icon = sectionIcons[id];
+---
+
+<div>
+  <h2
+    id={`${id}-title`}
+    class="flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl"
+  >
+    <Icon className="size-7 text-primary-bright" aria-hidden="true" />
+    {title}
+  </h2>
+  <p class="mt-4 max-w-2xl text-lg text-muted-foreground">{description}</p>
+</div>

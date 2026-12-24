@@ -1,0 +1,88 @@
+---
+import { ArrowUpRight, Orbit } from "lucide-react";
+import ContactBanner from "@/components/home/ContactBanner.astro";
+import GeminiMap from "@/components/home/GeminiMap.astro";
+import Hero from "@/components/home/Hero.astro";
+import { ProjectCard } from "@/components/home/ProjectCard";
+import Section from "@/components/home/Section.astro";
+import SectionHeading from "@/components/home/SectionHeading.astro";
+import { ToolMarquee } from "@/components/home/ToolMarquee";
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { getLocalePaths } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { home, projects, tools, astrophysics } = ui[locale];
+---
+
+<BaseLayout locale={locale} title={home.title} description={home.description}>
+  <Hero locale={locale} />
+
+  <Section id="projects">
+    <div data-reveal><SectionHeading id="projects" locale={locale} /></div>
+    <div class="mt-12" data-reveal>
+      <ProjectCard
+        name={projects.portfolio.name}
+        description={projects.portfolio.description}
+        icon={Orbit}
+        stack={["Astro", "TypeScript", "Tailwind CSS", "GSAP"]}
+        sourceUrl={site.repository}
+        sourceLabel={projects.sourceCode}
+      />
+    </div>
+  </Section>
+
+  <Section id="tools">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <SectionHeading id="tools" locale={locale} />
+      <a
+        href={site.tryHackMe}
+        target="_blank"
+        rel="me noopener noreferrer"
+        class={buttonVariants({ variant: "outline", size: "lg" })}
+      >
+        {tools.tryHackMe}
+        <ArrowUpRight aria-hidden="true" />
+      </a>
+    </div>
+    <div class="mt-12" data-reveal>
+      <ToolMarquee categories={tools.categories} />
+    </div>
+  </Section>
+
+  <Section id="astrophysics">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16" data-reveal>
+      <div>
+        <SectionHeading id="astrophysics" locale={locale} />
+        <div
+          class="mt-10 flex flex-col gap-6 text-lg leading-relaxed text-pretty text-muted-foreground"
+        >
+          {astrophysics.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="border-t pt-6 text-base">
+            <span class="font-mono text-foreground">{site.handle}</span>
+            <span class="mx-1 text-secondary" aria-hidden="true">=</span>
+            {astrophysics.decodedHandle}
+          </p>
+        </div>
+      </div>
+      <GeminiMap label={astrophysics.map} />
+    </div>
+  </Section>
+
+  <ContactBanner locale={locale} />
+</BaseLayout>
+
+<script>
+  import "@/scripts/home-animations";
+</script>

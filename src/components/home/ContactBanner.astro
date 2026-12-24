@@ -1,0 +1,38 @@
+---
+import { Send } from "lucide-react";
+import ContactChannels from "@/components/contact/ContactChannels.astro";
+import Starfield from "@/components/home/Starfield.astro";
+import { buttonVariants } from "@/components/ui/button";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { contact } = ui[locale];
+---
+
+<div
+  class="relative isolate flex items-center border-t py-24 lg:min-h-[calc(100svh-5.5rem-1px)] lg:pt-28 lg:pb-20"
+>
+  <Starfield class="mask-t-from-60%" />
+  <div class="mx-auto flex w-full max-w-6xl flex-col items-center px-6 text-center" data-reveal>
+    <h2 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
+      {contact.bannerTitle}
+    </h2>
+    <p class="mt-6 max-w-xl text-lg text-balance text-muted-foreground">
+      {contact.bannerDescription}
+    </p>
+    <a
+      href={localizePath("/contact/", locale)}
+      class={buttonVariants({ size: "lg", className: "mt-8" })}
+    >
+      <Send aria-hidden="true" />
+      {contact.action}
+    </a>
+    <ContactChannels locale={locale} class="mt-16 w-full lg:grid-cols-3" />
+  </div>
+</div>

@@ -1,0 +1,45 @@
+---
+import { geminiLines, geminiStars, type GeminiStar } from "@/config/gemini";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const scale = 20;
+const padding = 40;
+const eastLimit = 116.33;
+const northLimit = 33.96;
+const southLimit = 12.9;
+const westLimit = 93.72;
+const compression = Math.cos((((northLimit + southLimit) / 2) * Math.PI) / 180);
+
+const project = (name: GeminiStar) => {
+  const { rightAscension, declination } = geminiStars[name];
+  return {
+    x: Math.round((eastLimit - rightAscension) * compression * scale + padding),
+    y: Math.round((northLimit - declination) * scale + padding),
+  };
+};
+
+const width = Math.round((eastLimit - westLimit) * compression * scale + padding * 2);
+const height = Math.round((northLimit - southLimit) * scale + padding * 2);
+const lines = geminiLines.map(([from, to]) => ({ from: project(from), to: project(to) }));
+const stars = Object.entries(geminiStars).map(([name, { magnitude }]) => ({
+  ...project(name as GeminiStar),
+  radius: 7 - magnitude * 1.2,
+}));
+const pollux = project("pollux");
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} class="h-auto w-full">
+  <g class="stroke-muted-foreground/40">
+    {lines.map(({ from, to }) => <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} />)}
+  </g>
+  <g class="fill-foreground">
+    {stars.map(({ x, y, radius }) => <circle cx={x} cy={y} r={radius} />)}
+  </g>
+  <circle cx={pollux.x} cy={pollux.y} r="7" class="fill-secondary"></circle>
+  <circle cx={pollux.x} cy={pollux.y} r="15" fill="none" class="stroke-secondary"></circle>
+  <text x={pollux.x - 15} y={pollux.y - 28} class="fill-secondary font-mono text-base">Pollux</text>
+</svg>

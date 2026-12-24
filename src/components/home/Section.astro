@@ -1,0 +1,19 @@
+---
+import type { SectionId } from "@/config/sections";
+
+interface Props {
+  id: SectionId;
+}
+
+const { id } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class="flex scroll-mt-24 flex-col justify-center border-t py-24 lg:min-h-svh lg:scroll-mt-0 lg:pt-28 lg:pb-20"
+>
+  <div class="mx-auto w-full max-w-6xl px-6">
+    <slot />
+  </div>
+</section>
