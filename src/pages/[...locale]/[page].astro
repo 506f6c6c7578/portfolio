@@ -1,0 +1,42 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Prose from "@/components/content/Prose.astro";
+import { locales, type Locale } from "@/i18n/config";
+import { formatDate } from "@/i18n/dates";
+import { getLocaleParam } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages");
+  return locales.flatMap((locale) =>
+    pages
+      .filter(({ id }) => id.startsWith(`${locale}/`))
+      .map((page) => ({
+        params: { locale: getLocaleParam(locale), page: page.id.slice(locale.length + 1) },
+        props: { locale, page },
+      })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  page: CollectionEntry<"pages">;
+}
+
+const { locale, page } = Astro.props;
+const { title, metaTitle, description, updatedAt } = page.data;
+const { Content } = await render(page);
+---
+
+<BaseLayout locale={locale} title={metaTitle} description={description}>
+  <div class="mx-auto max-w-3xl px-6 pt-36 pb-24">
+    <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">{title}</h1>
+    <p class="mt-4 mb-12 text-sm text-muted-foreground">
+      {`${ui[locale].updatedAt} `}<time datetime={updatedAt.toISOString()}
+        >{formatDate(updatedAt, locale)}</time
+      >
+    </p>
+    <Prose><Content /></Prose>
+  </div>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Check, Copy } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { defaultLocale, isLocale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+type Props = HTMLAttributes<"pre">;
+
+const { class: className, style, ...attributes } = Astro.props;
+const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : defaultLocale;
+const { copyCode, codeCopied } = ui[locale].writeups;
+---
+
+<div class="not-prose relative my-6">
+  <pre
+    {...attributes}
+    class:list={[
+      className,
+      "overflow-x-auto rounded-lg border bg-card p-4 pr-14 font-mono text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-ring",
+    ]}><slot /></pre>
+  <button
+    type="button"
+    data-copy-code
+    data-label={copyCode}
+    data-copied-label={codeCopied}
+    aria-label={copyCode}
+    class={buttonVariants({
+      variant: "ghost",
+      size: "icon",
+      className: "group absolute top-2 right-2 text-muted-foreground",
+    })}
+  >
+    <Copy className="group-data-[copied]:hidden" aria-hidden="true" />
+    <Check className="hidden text-primary-bright group-data-[copied]:block" aria-hidden="true" />
+  </button>
+</div>
