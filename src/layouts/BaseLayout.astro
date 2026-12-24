@@ -1,0 +1,66 @@
+---
+import { Font } from "astro:assets";
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import Seo, { type ArticleMetadata } from "@/components/seo/Seo.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { locales, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import "@/styles/global.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  availableLocales?: readonly Locale[];
+  article?: ArticleMetadata;
+  isIndexed?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  availableLocales = locales,
+  article,
+  isIndexed = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-jetbrains-mono" preload />
+    <Seo
+      locale={locale}
+      title={title}
+      description={description}
+      availableLocales={availableLocales}
+      article={article}
+      isIndexed={isIndexed}
+    />
+  </head>
+  <body class="flex min-h-svh flex-col">
+    <a
+      href="#content"
+      class={buttonVariants({
+        className: "fixed top-4 left-4 z-60 not-focus-visible:sr-only",
+      })}
+    >
+      {ui[locale].a11y.skipToContent}
+    </a>
+    <Header locale={locale} availableLocales={availableLocales} />
+    <main id="content" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script>
+      import "@/scripts/smooth-scroll";
+    </script>
+  </body>
+</html>

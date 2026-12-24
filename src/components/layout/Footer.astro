@@ -1,0 +1,48 @@
+---
+import { Copyright } from "lucide-react";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { footer } = ui[locale];
+const externalAttributes = { target: "_blank", rel: "noopener noreferrer" };
+const links = [
+  { label: "GitHub", href: site.github, attributes: externalAttributes },
+  { label: "TryHackMe", href: site.tryHackMe, attributes: externalAttributes },
+  { label: footer.sourceCode, href: site.repository, attributes: externalAttributes },
+  { label: footer.legal, href: localizePath("/legal/", locale), attributes: {} },
+  { label: footer.privacy, href: localizePath("/privacy/", locale), attributes: {} },
+];
+---
+
+<footer class="border-t">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:h-22 lg:py-0"
+  >
+    <p class="flex items-center gap-1.5">
+      <Copyright className="size-4" aria-hidden="true" />
+      {`${new Date().getFullYear()} ${site.name}`}
+    </p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {
+        links.map(({ label, href, attributes }) => (
+          <li>
+            <a
+              href={href}
+              {...attributes}
+              class="inline-flex min-h-6 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

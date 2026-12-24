@@ -1,0 +1,106 @@
+---
+import { Menu } from "lucide-react";
+import GithubIcon from "@/assets/github.svg";
+import Logo from "@/assets/logo.svg";
+import LanguageLink from "@/components/layout/LanguageLink.astro";
+import NavLinks from "@/components/layout/NavLinks.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { site } from "@/config/site";
+import { locales, type Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  availableLocales: readonly Locale[];
+}
+
+const { locale, availableLocales } = Astro.props;
+const { a11y } = ui[locale];
+const otherLocales = locales.filter((target) => target !== locale);
+---
+
+<header class="fixed inset-x-0 top-4 z-50 px-4 [view-transition-name:header]">
+  <div
+    class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-lg border bg-background/95 pr-2 pl-4 backdrop-blur-md lg:pl-6"
+  >
+    <a
+      href={localizePath("/", locale)}
+      class="flex h-10 items-center gap-2.5 rounded-md font-semibold tracking-tight whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <Logo class="size-5 text-primary-bright" aria-hidden="true" />
+      {site.name}
+      <span class="sr-only">{` - ${a11y.home}`}</span>
+    </a>
+
+    <nav aria-label={a11y.mainNavigation} class="hidden lg:block">
+      <NavLinks locale={locale} class="flex items-center gap-1" />
+    </nav>
+
+    <div class="flex items-center gap-1">
+      {otherLocales.map((target) => (
+        <LanguageLink locale={target} isAvailable={availableLocales.includes(target)} />
+      ))}
+      <a
+        href={site.github}
+        target="_blank"
+        rel="me noopener noreferrer"
+        aria-label="GitHub"
+        class={buttonVariants({ variant: "ghost", size: "icon-lg" })}
+      >
+        <GithubIcon class="size-4.5" aria-hidden="true" />
+      </a>
+      <button
+        type="button"
+        popovertarget="mobile-menu"
+        aria-label={a11y.menu}
+        class={buttonVariants({ variant: "ghost", size: "icon-lg", className: "menu-toggle lg:hidden" })}
+      >
+        <Menu className="size-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    popover
+    aria-label={a11y.mainNavigation}
+    class="inset-x-4 top-20 m-0 w-auto -translate-y-2 rounded-lg border bg-popover p-2 text-popover-foreground opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-200 open:translate-y-0 open:opacity-100 lg:hidden motion-reduce:transition-none starting:open:-translate-y-2 starting:open:opacity-0"
+  >
+    <NavLinks locale={locale} class="flex flex-col" />
+  </nav>
+</header>
+
+<style>
+  .menu-toggle :global(path) {
+    transform-box: view-box;
+    transform-origin: center;
+    transition:
+      transform 200ms ease-out,
+      opacity 200ms ease-out;
+  }
+
+  header:has(#mobile-menu:popover-open) .menu-toggle :global(path) {
+    &:nth-child(1) {
+      transform: rotate(45deg) translateY(7px);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: rotate(-45deg) translateY(-7px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle :global(path) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import "@/scripts/navigation";
+</script>
