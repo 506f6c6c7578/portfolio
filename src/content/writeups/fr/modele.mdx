@@ -1,0 +1,51 @@
+---
+title: Modèle de write-up
+description: Un brouillon à copier pour commencer un article. Il n'est visible qu'en développement.
+publishedAt: 2026-12-24
+category: research
+difficulty: easy
+tags:
+  - Modèle
+  - MDX
+draft: true
+---
+
+Copiez ce fichier, renommez-le, puis retirez la ligne `draft` de l'en-tête pour publier l'article. Le nom du fichier devient l'adresse de la page.
+
+## Contexte
+
+Présentez la cible, le périmètre autorisé et l'objectif.
+
+## Reconnaissance
+
+Décrivez la démarche, puis montrez la commande et son résultat.
+
+### Scan des ports
+
+```bash
+nmap -sC -sV -oN scan.txt 10.10.10.10
+```
+
+Un tableau aide à résumer les services :
+
+| Port | Service | Remarque               |
+| ---- | ------- | ---------------------- |
+| 22   | SSH     | Version à jour         |
+| 80   | HTTP    | Application à explorer |
+
+## Exploitation
+
+Expliquez pourquoi la faille existe avant de montrer comment l'exploiter.
+
+```python
+import requests
+
+response = requests.get("http://10.10.10.10/status", timeout=5)
+print(response.status_code)
+```
+
+> Ne publiez jamais de solution pour une machine encore active si la plateforme l'interdit.
+
+## Remédiation
+
+Indiquez comment corriger le problème et comment vérifier la correction.

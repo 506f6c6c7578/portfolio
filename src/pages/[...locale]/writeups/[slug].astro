@@ -1,0 +1,96 @@
+---
+import { render } from "astro:content";
+import { ArrowLeft } from "lucide-react";
+import CodeBlock from "@/components/content/CodeBlock.astro";
+import Prose from "@/components/content/Prose.astro";
+import { Badge } from "@/components/ui/badge";
+import TableOfContents from "@/components/writeups/TableOfContents.astro";
+import TableOfContentsIsland from "@/components/writeups/TableOfContentsIsland.astro";
+import WriteupMeta from "@/components/writeups/WriteupMeta.astro";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { getLocaleParam, localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getWriteupsByLocale, getWriteupSlug, type Writeup } from "@/lib/writeups";
+
+export async function getStaticPaths() {
+  const writeupsByLocale = await getWriteupsByLocale();
+  return writeupsByLocale.flatMap(({ locale, writeups }) =>
+    writeups.map((writeup) => {
+      const slug = getWriteupSlug(writeup);
+      const availableLocales = writeupsByLocale
+        .filter((group) => group.writeups.some((other) => getWriteupSlug(other) === slug))
+        .map((group) => group.locale);
+      return {
+        params: { locale: getLocaleParam(locale), slug },
+        props: { locale, writeup, availableLocales },
+      };
+    }),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  writeup: Writeup;
+  availableLocales: Locale[];
+}
+
+const { locale, writeup, availableLocales } = Astro.props;
+const { title, description, category, tags, publishedAt } = writeup.data;
+const copy = ui[locale].writeups;
+const { Content, headings } = await render(writeup);
+
+Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
+
+const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} | ${site.name}`}
+  description={description}
+  availableLocales={availableLocales}
+  article={{ publishedAt, tags }}
+>
+  <article class="mx-auto max-w-6xl px-6 pt-36 pb-24">
+    <header class="flex max-w-3xl flex-col items-start gap-5">
+      <a
+        href={localizePath("/writeups/", locale)}
+        class="inline-flex min-h-6 items-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        {copy.back}
+      </a>
+      <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">{title}</h1>
+      <p class="text-lg text-pretty text-muted-foreground">{description}</p>
+      <WriteupMeta writeup={writeup} locale={locale} />
+      <div class="flex flex-wrap gap-2 font-mono">
+        <Badge>{copy.categories[category]}</Badge>
+        {tags.map((tag) => <Badge variant="outline">{tag}</Badge>)}
+      </div>
+    </header>
+
+    <div class="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 border-t pt-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      {
+        tocHeadings.length > 0 && (
+          <aside class="hidden lg:order-last lg:block">
+            <nav aria-labelledby="toc-title" class="sticky top-28 flex max-h-[calc(100svh-9rem)] flex-col">
+              <h2 id="toc-title" class="mb-3 font-semibold">
+                {copy.tableOfContents}
+              </h2>
+              <TableOfContents headings={tocHeadings} />
+            </nav>
+          </aside>
+        )
+      }
+      <Prose><Content components={{ pre: CodeBlock }} /></Prose>
+    </div>
+    {tocHeadings.length > 0 && <TableOfContentsIsland headings={tocHeadings} locale={locale} />}
+  </article>
+</BaseLayout>
+
+<script>
+  import "@/scripts/copy-code";
+  import "@/scripts/table-of-contents";
+</script>
