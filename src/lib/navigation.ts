@@ -7,7 +7,6 @@ import {
   NotebookText,
 } from "lucide-react";
 import { publicationPaths } from "@/config/publications";
-import { sectionIcons } from "@/config/sections";
 import type { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
@@ -15,11 +14,8 @@ import { getPublications } from "@/lib/publications";
 import { hasResume } from "@/lib/resume";
 import { getTrainings } from "@/lib/training";
 
-const maxLinks = 6;
-const homeSections = ["tools", "astrophysics"] as const;
-
 export async function getNavLinks(locale: Locale) {
-  const { sections, projects, training, writeups, posts, resume, contact } = ui[locale];
+  const { projects, training, writeups, posts, resume, contact } = ui[locale];
   const [projectEntries, trainingEntries, writeupEntries, postEntries, isResumeVisible] =
     await Promise.all([
       getPublications("projects", locale),
@@ -29,7 +25,7 @@ export async function getNavLinks(locale: Locale) {
       hasResume(),
     ]);
 
-  const pages = [
+  return [
     {
       path: publicationPaths.projects,
       icon: FolderGit2,
@@ -59,12 +55,4 @@ export async function getNavLinks(locale: Locale) {
   ]
     .filter(({ isVisible }) => isVisible)
     .map(({ path, icon, label }) => ({ href: localizePath(path, locale), icon, label }));
-
-  const homeLinks = homeSections.slice(0, maxLinks - pages.length).map((id) => ({
-    href: `${localizePath("/", locale)}#${id}`,
-    icon: sectionIcons[id],
-    label: sections[id].label,
-  }));
-
-  return [...pages.slice(0, -1), ...homeLinks, ...pages.slice(-1)];
 }

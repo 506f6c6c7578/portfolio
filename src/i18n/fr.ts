@@ -32,7 +32,6 @@ export const fr = {
       description: "Je construis pour comprendre, et le code est public.",
     },
     tools: {
-      label: "Outils",
       title: "Boîte à outils",
       description: "Les classiques du métier, de la reconnaissance à la post-exploitation. Je les connais, et j'apprends à les maîtriser.",
     },
@@ -41,7 +40,6 @@ export const fr = {
       description: "Mes parcours terminés et leurs certificats.",
     },
     astrophysics: {
-      label: "Astrophysique",
       title: "Astrophysique",
       description: "Deux disciplines, une même méthode.",
     },

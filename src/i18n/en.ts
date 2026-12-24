@@ -25,7 +25,6 @@ export const en: typeof fr = {
       description: "I build to understand, and the code is public.",
     },
     tools: {
-      label: "Tools",
       title: "Toolbox",
       description: "The classics of the trade, from reconnaissance to post-exploitation. I know them, and I'm learning to master them.",
     },
@@ -34,7 +33,6 @@ export const en: typeof fr = {
       description: "The paths I have completed and their certificates.",
     },
     astrophysics: {
-      label: "Astrophysics",
       title: "Astrophysics",
       description: "Two disciplines, one method.",
     },
