@@ -1,0 +1,42 @@
+---
+import { CircleAlert } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { contactLimits, type ContactField } from "@/config/contact";
+
+interface Props {
+  name: ContactField;
+  label: string;
+  error: string;
+  autoComplete?: string;
+}
+
+const { name, label, error, autoComplete } = Astro.props;
+const { min, max } = contactLimits[name];
+const errorId = `${name}-error`;
+const attributes = {
+  id: name,
+  name,
+  autoComplete,
+  required: true,
+  minLength: min,
+  maxLength: max,
+  "aria-describedby": errorId,
+};
+---
+
+<div class="flex flex-col gap-2">
+  <Label htmlFor={name}>{label}</Label>
+  {
+    name === "message" ? (
+      <Textarea {...attributes} className="max-h-96 min-h-40" />
+    ) : (
+      <Input {...attributes} type={name === "email" ? "email" : "text"} className="h-11" />
+    )
+  }
+  <p id={errorId} hidden class="flex items-center gap-1.5 text-sm text-destructive-bright">
+    <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+    {error}
+  </p>
+</div>

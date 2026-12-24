@@ -1,0 +1,35 @@
+---
+import ContactChannels from "@/components/contact/ContactChannels.astro";
+import ContactForm from "@/components/contact/ContactForm.astro";
+import { captchaOrigin } from "@/config/contact";
+import type { Locale } from "@/i18n/config";
+import { getLocalePaths } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { contact } = ui[locale];
+
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource(captchaOrigin);
+Astro.csp?.insertDirective(`frame-src ${captchaOrigin}`);
+---
+
+<BaseLayout locale={locale} title={contact.metaTitle} description={contact.metaDescription}>
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 pt-36 pb-24 lg:grid-cols-[2fr_3fr] lg:gap-16">
+    <div>
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{contact.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">{contact.intro}</p>
+      <ContactChannels locale={locale} class="mt-8" />
+    </div>
+    <ContactForm locale={locale} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
+import { CircleCheck, LoaderCircle, Send } from "lucide-react";
+import ContactField from "@/components/contact/ContactField.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { captchaField, captchaOrigin } from "@/config/contact";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { contact } = ui[locale];
+---
+
+<div class="sm:rounded-lg sm:border sm:bg-card sm:p-8">
+  <form
+    id="contact-form"
+    method="post"
+    class="group flex flex-col gap-6"
+    data-captcha-error={contact.captchaError}
+    data-send-error={contact.sendError}
+  >
+    <div class="grid gap-6 sm:grid-cols-2">
+      <ContactField name="name" autoComplete="name" {...contact.fields.name} />
+      <ContactField name="email" autoComplete="email" {...contact.fields.email} />
+    </div>
+    <ContactField name="subject" {...contact.fields.subject} />
+    <ContactField name="message" {...contact.fields.message} />
+
+    <div
+      class="cf-turnstile min-h-[65px]"
+      data-sitekey={PUBLIC_TURNSTILE_SITE_KEY}
+      data-response-field-name={captchaField}
+      data-language={locale}
+      data-theme="dark"
+      data-size="flexible"
+    >
+    </div>
+
+    <noscript>
+      <p class="text-sm text-muted-foreground">{contact.noScript}</p>
+    </noscript>
+
+    <p
+      id="contact-error"
+      role="alert"
+      class="text-sm text-destructive-bright empty:hidden"
+    >
+    </p>
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-muted-foreground">
+        {`${contact.privacy} `}<a
+          href={localizePath("/privacy/", locale)}
+          class="rounded-sm text-foreground underline underline-offset-4 hover:text-primary-bright focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          {contact.privacyLink}
+        </a>
+      </p>
+      <button type="submit" class={buttonVariants({ size: "lg", className: "group-aria-busy:opacity-60" })}>
+        <Send className="group-aria-busy:hidden" aria-hidden="true" />
+        <LoaderCircle
+          className="hidden animate-spin group-aria-busy:block motion-reduce:animate-none"
+          aria-hidden="true"
+        />
+        {contact.submit}
+      </button>
+    </div>
+  </form>
+
+  <div id="contact-success" tabindex="-1" hidden class="py-12 text-center outline-none">
+    <CircleCheck className="mx-auto size-10 text-primary-bright" aria-hidden="true" />
+    <h2 class="mt-4 text-2xl font-bold tracking-tight">{contact.successTitle}</h2>
+    <p class="mt-2 text-muted-foreground">{contact.successDescription}</p>
+  </div>
+</div>
+
+<script>
+  import "@/scripts/contact-form";
+</script>
+<script is:inline defer src={`${captchaOrigin}/turnstile/v0/api.js`}></script>
