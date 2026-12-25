@@ -17,7 +17,7 @@ export const en: typeof fr = {
   hero: {
     titleLines: ["I look for flaws.", "And for stars."],
     intro:
-      "My name is Paul Viandier and I'm training in offensive security, from pentesting to red teaming, by way of Active Directory. I'm looking for an apprenticeship in systems, networks and cybersecurity. Astrophysics is my other field of exploration.",
+      "My name is Paul Viandier and I'm training in offensive security, from pentesting to red teaming, by way of Active Directory. Astrophysics is my other field of exploration.",
   },
   sections: {
     projects: {
@@ -174,10 +174,20 @@ export const en: typeof fr = {
     present: "present",
     ongoing: "Ongoing",
     skills: "Skills",
-    skillsDescription: "Skills put into practice in my projects and training.",
-    technologies: "Technologies",
+    skillCategories: {
+      systems: "Systems",
+      networks: "Networks",
+      support: "Support",
+      tools: "Tools",
+    },
     training: "Online training and certifications",
     projects: "Main projects",
+    about: "Languages and interests",
+    aboutDetails: [
+      { label: "French", value: "Native language" },
+      { label: "English", value: "Reading technical documentation" },
+      { label: "Interests", value: "Astronomy, music, reading" },
+    ],
     contact: "Profiles and contact details",
   },
   astrophysics: {

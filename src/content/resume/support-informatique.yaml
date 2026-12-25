@@ -1,0 +1,17 @@
+kind: experience
+title:
+  fr: Support informatique
+  en: IT support
+organization:
+  fr: Bénévole
+  en: Volunteer
+startedAt: 2022
+highlights:
+  fr:
+    - Installation et configuration de postes Windows et Linux
+    - Résolution d'incidents
+    - Rédaction de procédures
+  en:
+    - Installation and configuration of Windows and Linux workstations
+    - Incident resolution
+    - Writing of procedures

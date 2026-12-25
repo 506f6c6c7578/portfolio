@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 
-export const resumeKinds = ["experience", "education"] as const;
+export const resumeKinds = ["education", "experience"] as const;
 
 export type ApprenticeshipDetail =
   | "degree"
@@ -22,4 +22,25 @@ export const apprenticeshipDetails: Partial<
     en: "Gaillac, Albi, Toulouse and surrounding areas (France)",
   },
   mobility: { fr: "Permis B et véhicule personnel", en: "Driving licence and own vehicle" },
+};
+
+export type SkillCategory = "systems" | "networks" | "support" | "tools";
+
+export const skillGroups: Record<SkillCategory, Record<Locale, string[]>> = {
+  systems: {
+    fr: ["Windows 10 / 11", "Linux", "Windows Server (notions)", "Active Directory (notions)"],
+    en: ["Windows 10 / 11", "Linux", "Windows Server (basics)", "Active Directory (basics)"],
+  },
+  networks: {
+    fr: ["TCP/IP", "DNS", "DHCP", "Wi-Fi", "Reverse proxy", "HTTPS"],
+    en: ["TCP/IP", "DNS", "DHCP", "Wi-Fi", "Reverse proxy", "HTTPS"],
+  },
+  support: {
+    fr: ["Installation de postes", "Diagnostic d'incidents", "Assistance aux utilisateurs"],
+    en: ["Workstation setup", "Incident diagnosis", "User support"],
+  },
+  tools: {
+    fr: ["Docker", "Git", "Microsoft 365", "Google Workspace", "Machines virtuelles"],
+    en: ["Docker", "Git", "Microsoft 365", "Google Workspace", "Virtual machines"],
+  },
 };

@@ -19,6 +19,13 @@ const publication = z.object({
 
 const localizedText = z.object({ fr: z.string().min(1), en: z.string().min(1) });
 const localizedList = z.object({ fr: z.array(z.string()), en: z.array(z.string()) });
+const localizableText = z.union([
+  localizedText,
+  z
+    .string()
+    .min(1)
+    .transform((text) => ({ fr: text, en: text })),
+]);
 const yearOrMonth = z.coerce.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/);
 
 const projects = defineCollection({
@@ -55,7 +62,6 @@ const training = defineCollection({
         kind: z.enum(trainingKinds),
         completedAt: z.date().optional(),
         description: localizedText,
-        skills: localizedList,
         preview: image().optional(),
         profile: z.enum(trainingProfiles).optional(),
         draft: z.boolean().default(false),
@@ -71,11 +77,12 @@ const resume = defineCollection({
   schema: z.object({
     kind: z.enum(resumeKinds),
     title: localizedText,
-    organization: z.string(),
-    location: z.string().optional(),
+    organization: localizableText,
+    location: localizableText.optional(),
     startedAt: yearOrMonth.optional(),
     endedAt: yearOrMonth.optional(),
     description: localizedText.optional(),
+    highlights: localizedList.optional(),
     draft: z.boolean().default(false),
   }),
 });

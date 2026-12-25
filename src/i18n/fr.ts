@@ -4,7 +4,7 @@ import type {
   writeupDifficulties,
   writeupPlatforms,
 } from "@/config/publications";
-import type { ApprenticeshipDetail } from "@/config/resume";
+import type { ApprenticeshipDetail, SkillCategory } from "@/config/resume";
 import type { trainingKinds } from "@/config/training";
 
 export const fr = {
@@ -24,7 +24,7 @@ export const fr = {
   hero: {
     titleLines: ["Je cherche les failles.", "Et les étoiles."],
     intro:
-      "Je m'appelle Paul Viandier et je me forme à la sécurité offensive, du pentest au Red Teaming, en passant par Active Directory. Je recherche une alternance en systèmes, réseaux et cybersécurité. L'astrophysique est mon autre terrain d'exploration.",
+      "Je m'appelle Paul Viandier et je me forme à la sécurité offensive, du pentest au Red Teaming, en passant par Active Directory. L'astrophysique est mon autre terrain d'exploration.",
   },
   sections: {
     projects: {
@@ -186,10 +186,20 @@ export const fr = {
     present: "aujourd'hui",
     ongoing: "En cours",
     skills: "Compétences",
-    skillsDescription: "Compétences mises en pratique dans mes projets et mes formations.",
-    technologies: "Technologies",
+    skillCategories: {
+      systems: "Systèmes",
+      networks: "Réseaux",
+      support: "Support",
+      tools: "Outils",
+    } satisfies Record<SkillCategory, string>,
     training: "Parcours en ligne et certifications",
     projects: "Projets principaux",
+    about: "Langues et centres d'intérêt",
+    aboutDetails: [
+      { label: "Français", value: "Langue maternelle" },
+      { label: "Anglais", value: "Lecture de documentation technique" },
+      { label: "Centres d'intérêt", value: "Astronomie, musique, lecture" },
+    ],
     contact: "Profils et coordonnées",
   },
   astrophysics: {

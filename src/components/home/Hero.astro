@@ -2,6 +2,7 @@
 import { ArrowRight, FileUser } from "lucide-react";
 import GithubIcon from "@/assets/github.svg";
 import Starfield from "@/components/home/Starfield.astro";
+import ApprenticeshipDetails from "@/components/resume/ApprenticeshipDetails.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { profiles } from "@/config/profiles";
 import type { Locale } from "@/i18n/config";
@@ -54,5 +55,11 @@ const isResumeVisible = await hasResume();
         GitHub
       </a>
     </div>
+    <section aria-labelledby="apprenticeship-title" class="mt-4 border-t pt-8">
+      <h2 id="apprenticeship-title" class="text-lg font-semibold text-primary-bright">
+        {resume.goal}
+      </h2>
+      <ApprenticeshipDetails locale={locale} class="mt-4" />
+    </section>
   </div>
 </div>

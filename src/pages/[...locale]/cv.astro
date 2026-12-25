@@ -2,22 +2,20 @@
 import { Download, FileText, Send } from "lucide-react";
 import ContactChannels from "@/components/contact/ContactChannels.astro";
 import PublicationItem from "@/components/publications/PublicationItem.astro";
+import ApprenticeshipDetails from "@/components/resume/ApprenticeshipDetails.astro";
+import DetailGrid from "@/components/resume/DetailGrid.astro";
 import ResumeSection from "@/components/resume/ResumeSection.astro";
 import ResumeTimeline from "@/components/resume/ResumeTimeline.astro";
 import SkillList from "@/components/resume/SkillList.astro";
 import TrainingGrid from "@/components/training/TrainingGrid.astro";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  apprenticeshipDetails,
-  resumeKinds,
-  type ApprenticeshipDetail,
-} from "@/config/resume";
+import { resumeKinds, skillGroups, type SkillCategory } from "@/config/resume";
 import type { Locale } from "@/i18n/config";
 import { getLocalePaths, localizePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getFeaturedProjects } from "@/lib/publications";
-import { getResumeEntries, getResumeFile, getSkills, hasResume } from "@/lib/resume";
+import { getResumeEntries, getResumeFile, hasResume } from "@/lib/resume";
 import { getTrainings } from "@/lib/training";
 
 export async function getStaticPaths() {
@@ -31,19 +29,18 @@ interface Props {
 const { locale } = Astro.props;
 const { resume: copy, contact } = ui[locale];
 const file = getResumeFile(locale);
-const [entries, skills, trainings, projects] = await Promise.all([
+const [entries, trainings, projects] = await Promise.all([
   getResumeEntries(),
-  getSkills(locale),
   getTrainings(),
   getFeaturedProjects(locale),
 ]);
+const skills = Object.entries(skillGroups).map(([category, items]) => ({
+  label: copy.skillCategories[category as SkillCategory],
+  items: items[locale],
+}));
 const timelines = resumeKinds
   .map((kind) => ({ kind, entries: entries.filter(({ data }) => data.kind === kind) }))
   .filter(({ entries }) => entries.length > 0);
-const details = Object.entries(apprenticeshipDetails).map(([id, value]) => ({
-  label: copy.details[id as ApprenticeshipDetail],
-  value: value[locale],
-}));
 ---
 
 <BaseLayout
@@ -60,25 +57,14 @@ const details = Object.entries(apprenticeshipDetails).map(([id, value]) => ({
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
       {copy.intro}
     </p>
-    {
-      details.length > 0 && (
-        <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {details.map(({ label, value }) => (
-            <div class="rounded-lg border bg-card p-4">
-              <dt class="text-sm text-muted-foreground">{label}</dt>
-              <dd class="mt-1 font-medium">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
+    <ApprenticeshipDetails locale={locale} class="mt-8" />
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       {
         file && (
           <>
             <a
               href={file.url}
-              download="cv-paul-viandier.pdf"
+              download="Curriculum Vitae Viandier Paul.pdf"
               hreflang={file.language}
               class={buttonVariants({ size: "lg" })}
             >
@@ -112,34 +98,18 @@ const details = Object.entries(apprenticeshipDetails).map(([id, value]) => ({
       )
     }
 
-    {
-      timelines.map(({ kind, entries }) => (
-        <ResumeSection id={kind} title={copy.kinds[kind]}>
-          <ResumeTimeline entries={entries} locale={locale} />
-        </ResumeSection>
-      ))
-    }
-    {
-      skills.topics.length > 0 && (
-        <ResumeSection id="skills" title={copy.skills}>
-          <p class="mb-6 text-muted-foreground">{copy.skillsDescription}</p>
-          <SkillList skills={skills.topics} />
-          {skills.technologies.length > 0 && (
-            <>
-              <h3 class="mt-8 mb-4 text-lg font-semibold">{copy.technologies}</h3>
-              <SkillList skills={skills.technologies} />
-            </>
-          )}
-        </ResumeSection>
-      )
-    }
-    {
-      trainings.length > 0 && (
-        <ResumeSection id="training" title={copy.training}>
-          <TrainingGrid trainings={trainings} locale={locale} />
-        </ResumeSection>
-      )
-    }
+    <ResumeSection id="skills" title={copy.skills}>
+      <div class="grid gap-8 sm:grid-cols-2">
+        {
+          skills.map(({ label, items }) => (
+            <div>
+              <h3 class="mb-4 text-lg font-semibold">{label}</h3>
+              <SkillList skills={items} />
+            </div>
+          ))
+        }
+      </div>
+    </ResumeSection>
     {
       projects.length > 0 && (
         <ResumeSection id="projects" title={copy.projects}>
@@ -153,6 +123,23 @@ const details = Object.entries(apprenticeshipDetails).map(([id, value]) => ({
         </ResumeSection>
       )
     }
+    {
+      trainings.length > 0 && (
+        <ResumeSection id="training" title={copy.training}>
+          <TrainingGrid trainings={trainings} locale={locale} />
+        </ResumeSection>
+      )
+    }
+    {
+      timelines.map(({ kind, entries }) => (
+        <ResumeSection id={kind} title={copy.kinds[kind]}>
+          <ResumeTimeline entries={entries} locale={locale} />
+        </ResumeSection>
+      ))
+    }
+    <ResumeSection id="about" title={copy.about}>
+      <DetailGrid items={copy.aboutDetails} />
+    </ResumeSection>
     <ResumeSection id="contact" title={copy.contact}>
       <ContactChannels locale={locale} class="sm:grid-cols-2 lg:grid-cols-3" />
     </ResumeSection>

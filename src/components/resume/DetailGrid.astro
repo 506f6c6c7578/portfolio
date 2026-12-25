@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: { label: string; value: string }[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<dl class:list={["grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className]}>
+  {
+    items.map(({ label, value }) => (
+      <div class="rounded-lg border bg-card p-4">
+        <dt class="text-sm text-muted-foreground">{label}</dt>
+        <dd class="mt-1 font-medium">{value}</dd>
+      </div>
+    ))
+  }
+</dl>

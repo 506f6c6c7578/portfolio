@@ -28,12 +28,19 @@ const formatPeriod = ({ startedAt, endedAt }: ResumeEntry["data"]) => {
         <div>
           <h3 class="text-lg font-semibold">{data.title[locale]}</h3>
           <p class="text-primary-bright">
-            {[data.organization, data.location].filter(Boolean).join(", ")}
+            {[data.organization[locale], data.location?.[locale]].filter(Boolean).join(", ")}
           </p>
           {data.description && (
             <p class="mt-2 max-w-3xl text-pretty text-muted-foreground">
               {data.description[locale]}
             </p>
+          )}
+          {data.highlights && (
+            <ul class="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-pretty text-muted-foreground marker:text-primary-bright">
+              {data.highlights[locale].map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
           )}
         </div>
       </li>

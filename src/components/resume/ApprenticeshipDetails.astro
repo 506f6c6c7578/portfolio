@@ -1,0 +1,19 @@
+---
+import DetailGrid from "@/components/resume/DetailGrid.astro";
+import { apprenticeshipDetails, type ApprenticeshipDetail } from "@/config/resume";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const details = Object.entries(apprenticeshipDetails).map(([id, value]) => ({
+  label: ui[locale].resume.details[id as ApprenticeshipDetail],
+  value: value[locale],
+}));
+---
+
+{details.length > 0 && <DetailGrid items={details} class={className} />}

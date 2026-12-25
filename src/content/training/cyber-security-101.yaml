@@ -7,14 +7,3 @@ profile: tryHackMe
 description:
   fr: "Un tour d'horizon de la cybersécurité\u00a0: Linux, Windows et Active Directory, réseaux, cryptographie, sécurité web, outils offensifs et défensifs."
   en: "An overview of cybersecurity: Linux, Windows and Active Directory, networking, cryptography, web security, offensive and defensive tools."
-skills:
-  fr:
-    - Bases d'Active Directory
-    - Bases de la cryptographie
-    - Bases de la sécurité web
-    - Bases de la sécurité défensive
-  en:
-    - Active Directory basics
-    - Cryptography basics
-    - Web security basics
-    - Defensive security basics

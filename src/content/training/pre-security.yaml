@@ -7,12 +7,3 @@ profile: tryHackMe
 description:
   fr: "Les bases de l'informatique avant la sécurité\u00a0: fonctionnement d'un ordinateur, des systèmes d'exploitation, des réseaux et du web."
   en: "The IT basics that come before security: how computers, operating systems, networks and the web work."
-skills:
-  fr:
-    - Bases des réseaux
-    - Fonctionnement du web
-    - Bases de Linux et Windows
-  en:
-    - Networking basics
-    - How the web works
-    - Linux and Windows basics

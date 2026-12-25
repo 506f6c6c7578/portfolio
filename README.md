@@ -52,7 +52,9 @@ Déposez le fichier dans `src/assets/cv/`, sous le nom `paul-viandier-fr.pdf` ou
 La page `/cv/` reprend automatiquement les formations et les projets mis en avant. Complétez-la avec :
 
 - `src/content/resume/` : un fichier `.yaml` par expérience ou formation, comme dans l'exemple ci-dessous ;
-- `apprenticeshipDetails` dans [src/config/resume.ts](src/config/resume.ts) : titre visé, rythme, début, durée, zone géographique et mobilité.
+- `apprenticeshipDetails` dans [src/config/resume.ts](src/config/resume.ts) : titre visé, rythme, début, durée, zone géographique et mobilité. Ces informations s'affichent aussi sur la page d'accueil ;
+- `skillGroups` dans le même fichier : compétences par domaine ;
+- `aboutDetails` dans [fr.ts](src/i18n/fr.ts) et [en.ts](src/i18n/en.ts) : langues et centres d'intérêt.
 
 ```yaml
 kind: experience
@@ -66,9 +68,14 @@ endedAt: 2025-06
 description:
   fr: Les missions réalisées.
   en: The work done.
+highlights:
+  fr:
+    - Une tâche ou une compétence
+  en:
+    - A task or a skill
 ```
 
-Pour une formation, utilisez `kind: education`. Les dates s'écrivent `AAAA-MM` ou `AAAA`. Elles sont facultatives, comme le lieu et la description. Une entrée sans `startedAt` s'affiche en premier, avec la mention « En cours ». Sans `endedAt`, la période se termine par « aujourd'hui ».
+Pour une formation, utilisez `kind: education`. Les dates s'écrivent `AAAA-MM` ou `AAAA`. Elles sont facultatives, comme le lieu, la description et la liste `highlights`. `organization` et `location` acceptent un texte unique ou une version `fr` et `en`. Les entrées sans `endedAt` s'affichent en premier et leur période se termine par « aujourd'hui ». Sans `startedAt`, la mention « En cours » remplace la période.
 
 Le dépôt est public et conserve son historique. Avant d'ajouter un PDF, retirez-en l'adresse postale, le téléphone, la date de naissance et les métadonnées inutiles.
 
@@ -83,7 +90,6 @@ Dans `src/content/training/`, créez deux fichiers du même nom : `ma-formation.
 | `kind`        | `path` (parcours), `course` (formation) ou `certification`      |
 | `completedAt` | Date au format `AAAA-MM-JJ`, obligatoire pour publier           |
 | `description` | Connaissances acquises, en `fr` et en `en`                      |
-| `skills`      | Compétences reprises sur la page CV, en `fr` et en `en`         |
 | `preview`     | Image d'aperçu facultative, par exemple `./ma-formation.png`    |
 | `profile`     | `tryHackMe` pour afficher le lien vers le profil, sinon rien    |
 

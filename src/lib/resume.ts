@@ -1,12 +1,12 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { locales, type Locale } from "@/i18n/config";
-import { getPublications } from "@/lib/publications";
-import { getTrainings } from "@/lib/training";
 import { isVisible } from "@/lib/visibility";
 
 export type ResumeEntry = CollectionEntry<"resume">;
 
 const ongoingRank = "9999";
+
+const compareLatestFirst = (a = ongoingRank, b = ongoingRank) => b.localeCompare(a);
 
 const files = import.meta.glob<string>("/src/assets/cv/paul-viandier-*.pdf", {
   query: "?url&no-inline",
@@ -26,26 +26,12 @@ export function getResumeFile(locale: Locale) {
 
 export async function getResumeEntries() {
   const entries = await getCollection("resume", isVisible);
-  const getStart = ({ data }: ResumeEntry) => data.startedAt ?? ongoingRank;
-  return entries.sort((a, b) => getStart(b).localeCompare(getStart(a)));
+  return entries.sort(
+    ({ data: a }, { data: b }) =>
+      compareLatestFirst(a.endedAt, b.endedAt) || compareLatestFirst(a.startedAt, b.startedAt),
+  );
 }
 
 export async function hasResume() {
   return Object.keys(files).length > 0 || (await getResumeEntries()).length > 0;
-}
-
-export async function getSkills(locale: Locale) {
-  const [projects, trainings] = await Promise.all([
-    getPublications("projects", locale),
-    getTrainings(),
-  ]);
-  return {
-    topics: [
-      ...new Set([
-        ...projects.flatMap(({ data }) => data.skills),
-        ...trainings.flatMap(({ data }) => data.skills[locale]),
-      ]),
-    ],
-    technologies: [...new Set(projects.flatMap(({ data }) => data.tags))],
-  };
 }

@@ -4,8 +4,17 @@ title:
   en: Baccalaureate level, STI2D technology track (diploma not awarded)
 organization: Lycée Louis Rascol
 location: Albi
-startedAt: 2023
-endedAt: 2024
+startedAt: 2023-09
+endedAt: 2024-07
 description:
   fr: Sciences et technologies de l'industrie et du développement durable, option Systèmes d'information et numérique.
   en: Industrial science and technology for sustainable development, information and digital systems option.
+highlights:
+  fr:
+    - Programmation Python
+    - Création et administration de bases de données
+    - Programmation web (HTML, CSS, JavaScript)
+  en:
+    - Python programming
+    - Database creation and administration
+    - Web programming (HTML, CSS, JavaScript)
