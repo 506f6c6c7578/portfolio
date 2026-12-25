@@ -1,0 +1,63 @@
+---
+title: CleanBrew
+description: A macOS app that cleanly uninstalls applications and manages Homebrew, without the command line.
+publishedAt: 2026-12-25
+category: development
+tags:
+  - Swift
+  - SwiftUI
+  - Homebrew
+  - Sparkle
+skills:
+  - macOS development
+  - Defensive programming
+  - Code signing
+  - Secure updates
+repository: https://github.com/506f6c6c7578/CleanBrew
+featured: true
+---
+
+## Goal
+
+Moving an application to the Trash often leaves caches, settings and startup programs behind. CleanBrew finds them, explains why each file is listed and lets the user decide. It also gives Homebrew, the macOS package manager, a graphical interface.
+
+The starting constraint is simple: a tool that deletes files should rather miss one than delete one too many.
+
+## Architecture
+
+<Flow
+  steps={[
+    { title: "Scan", description: "Reads the application's identity, then looks for its files in the Library folders and Homebrew's data." },
+    { title: "Confidence level", description: "Ranks each file by the evidence linking it to the application." },
+    { title: "Safety check", description: "Rejects system locations, Apple components, symbolic links and sensitive items." },
+    { title: "Trash and history", description: "Moves the approved files and keeps a record so they can be restored." },
+  ]}
+/>
+
+Detection and deletion are separate from the interface, so they can be tested without opening the application. The only external dependency is Sparkle, for updates.
+
+## Challenges and solutions
+
+### Linking a file to the right application
+
+A folder name proves very little: two applications can share a developer, a component or a word. CleanBrew therefore uses three levels:
+
+- **100%** for exact evidence, such as the application's identifier or a path declared by Homebrew;
+- **70%** for the application's exact name or a component shared by the developer's applications;
+- **40%** for a mere link to the same developer, never selected by default.
+
+A file used by another installed application is locked or hidden.
+
+### Deleting exactly what was scanned
+
+Between the scan and the click, a file can be replaced by another one, or by a link to a sensitive folder. CleanBrew therefore remembers the file's identity on disk, then repeats every check right before moving it. If the file has changed, the deletion is refused.
+
+### Updating the application without trusting the server
+
+An automatic update is an ideal way to spread malware. The list of versions and every disk image are therefore signed with a private key that is never published. The application verifies the signature before opening the file: a modified version is rejected, even if it comes from the official repository.
+
+## Limits
+
+The application is not notarized by Apple, which requires a paid developer account. macOS therefore blocks the first launch, and the user has to allow it in the settings. CleanBrew only runs on Apple Silicon Macs, and its interface is only available in French.
+
+The Trash also has one exception: Homebrew permanently deletes its own packages and cache.
