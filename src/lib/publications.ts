@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
-import type { PublicationCollection } from "@/config/publications";
+import { publicationPaths, type PublicationCollection } from "@/config/publications";
 import { locales, type Locale } from "@/i18n/config";
-import { getLocaleParam } from "@/i18n/paths";
+import { getLocaleParam, localizePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
 import { isVisible } from "@/lib/visibility";
 
@@ -51,20 +51,32 @@ export async function getPublicationPaths<Collection extends PublicationCollecti
 ) {
   const groups = await getPublicationsByLocale(collection);
   return groups.flatMap(({ locale, publications }) =>
-    publications.map((publication) => {
-      const slug = getPublicationSlug(publication);
-      const availableLocales = groups
-        .filter((group) => group.publications.some((other) => getPublicationSlug(other) === slug))
-        .map((group) => group.locale);
-      return {
-        params: { locale: getLocaleParam(locale), slug },
-        props: { locale, publication, availableLocales },
-      };
-    }),
+    publications
+      .filter((publication) => !getWebsite(publication))
+      .map((publication) => {
+        const slug = getPublicationSlug(publication);
+        const availableLocales = groups
+          .filter((group) => group.publications.some((other) => getPublicationSlug(other) === slug))
+          .map((group) => group.locale);
+        return {
+          params: { locale: getLocaleParam(locale), slug },
+          props: { locale, publication, availableLocales },
+        };
+      }),
   );
 }
 
-export function getPublicationSlug({ id }: Pick<Publication, "id">) {
+function getWebsite({ data }: Publication) {
+  return "website" in data ? data.website : undefined;
+}
+
+export function getPublicationLink(publication: Publication, locale: Locale) {
+  const website = getWebsite(publication);
+  const path = `${publicationPaths[publication.collection]}${getPublicationSlug(publication)}/`;
+  return { href: website ?? localizePath(path, locale), isExternal: website !== undefined };
+}
+
+function getPublicationSlug({ id }: Pick<Publication, "id">) {
   return id.slice(id.indexOf("/") + 1);
 }
 

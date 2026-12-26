@@ -17,7 +17,7 @@ import type { Locale } from "@/i18n/config";
 import { getLocalePaths, localizePath } from "@/i18n/paths";
 import { ui } from "@/i18n/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getFeaturedProjects, getPublicationSlug } from "@/lib/publications";
+import { getFeaturedProjects, getPublicationLink } from "@/lib/publications";
 import { getTrainings } from "@/lib/training";
 
 export function getStaticPaths() {
@@ -54,23 +54,24 @@ const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:just
     </div>
     <ul class="mt-12 grid gap-6 lg:grid-cols-2" data-reveal>
       {
-        featuredProjects.map((project) => (
-          <li>
-            <ProjectCard
-              name={project.data.title}
-              description={project.data.description}
-              icon={projectIcons[project.data.category]}
-              stack={project.data.tags}
-              detailsUrl={localizePath(
-                `${publicationPaths.projects}${getPublicationSlug(project)}/`,
-                locale,
-              )}
-              detailsLabel={projects.details}
-              sourceUrl={project.data.repository}
-              sourceLabel={projects.sourceCode}
-            />
-          </li>
-        ))
+        featuredProjects.map((project) => {
+          const { href, isExternal } = getPublicationLink(project, locale);
+          return (
+            <li class="lg:first:nth-last-[odd]:col-span-2">
+              <ProjectCard
+                name={project.data.title}
+                description={project.data.description}
+                icon={projectIcons[project.data.category]}
+                stack={project.data.tags}
+                detailsUrl={href}
+                isExternal={isExternal}
+                detailsLabel={projects.details}
+                sourceUrl={project.data.repository}
+                sourceLabel={projects.sourceCode}
+              />
+            </li>
+          );
+        })
       }
     </ul>
   </Section>

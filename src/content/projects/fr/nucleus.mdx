@@ -1,6 +1,6 @@
 ---
 title: Nucleus
-description: Une app macOS qui désinstalle proprement les applications et gère Homebrew, sans ligne de commande.
+description: Une app macOS qui désinstalle proprement les applications, libère de l'espace, gère Homebrew et contrôle la sécurité du Mac.
 publishedAt: 2026-12-25
 category: development
 tags:
@@ -8,56 +8,7 @@ tags:
   - SwiftUI
   - Homebrew
   - Sparkle
-skills:
-  - Développement macOS
-  - Programmation défensive
-  - Signature de code
-  - Mises à jour sécurisées
 repository: https://github.com/506f6c6c7578/Nucleus
+website: https://nucleus.paulviandier.com/
 featured: true
 ---
-
-## Objectif
-
-Mettre une application à la Corbeille laisse souvent des caches, des réglages et des programmes de démarrage. Nucleus les retrouve, explique pourquoi chaque fichier est concerné et laisse l'utilisateur décider. L'application donne aussi une interface graphique à Homebrew, le gestionnaire de paquets de macOS.
-
-La contrainte de départ est simple&nbsp;: un outil qui supprime des fichiers doit préférer en oublier un plutôt que d'en supprimer un de trop.
-
-## Architecture
-
-<Flow
-  steps={[
-    { title: "Analyse", description: "Lit l'identité de l'application, puis cherche ses fichiers dans les dossiers Library et les données de Homebrew." },
-    { title: "Niveau de certitude", description: "Classe chaque fichier selon la preuve qui le relie à l'application." },
-    { title: "Contrôle de sécurité", description: "Refuse les emplacements système, les composants Apple, les liens symboliques et les éléments sensibles." },
-    { title: "Corbeille et historique", description: "Déplace les fichiers validés et garde une trace pour pouvoir les restaurer." },
-  ]}
-/>
-
-La détection et la suppression sont séparées de l'interface, ce qui permet de les tester sans ouvrir l'application. La seule dépendance externe est Sparkle, pour les mises à jour.
-
-## Difficultés et solutions
-
-### Relier un fichier à la bonne application
-
-Un nom de dossier ne prouve pas grand-chose&nbsp;: deux applications peuvent partager un éditeur, un composant ou un mot. Nucleus distingue donc trois niveaux&nbsp;:
-
-- **100&nbsp;%** pour une preuve exacte, comme l'identifiant de l'application ou un chemin déclaré par Homebrew ;
-- **70&nbsp;%** pour le nom exact de l'application ou un composant commun à l'éditeur ;
-- **40&nbsp;%** pour un simple lien avec le même éditeur, jamais coché d'avance.
-
-Un fichier utilisé par une autre application installée est verrouillé ou masqué.
-
-### Supprimer exactement ce qui a été analysé
-
-Entre l'analyse et le clic, un fichier peut être remplacé par un autre ou par un lien vers un dossier sensible. Nucleus retient donc l'identité du fichier sur le disque, puis refait tous les contrôles juste avant de le déplacer. S'il a changé, la suppression est refusée.
-
-### Mettre à jour l'application sans faire confiance au serveur
-
-Une mise à jour automatique est un moyen idéal de diffuser un programme malveillant. La liste des versions et chaque image disque sont donc signées avec une clé privée qui n'est jamais publiée. L'application vérifie la signature avant d'ouvrir le fichier&nbsp;: une version modifiée est refusée, même si elle vient du dépôt officiel.
-
-## Limites
-
-L'application n'est pas notariée par Apple, ce qui demande un compte développeur payant. macOS bloque donc le premier lancement, et l'utilisateur doit l'autoriser dans les réglages. Nucleus est réservé aux Mac Apple Silicon et son interface n'existe qu'en français.
-
-La Corbeille a aussi une exception&nbsp;: Homebrew supprime définitivement ses propres paquets et son cache.

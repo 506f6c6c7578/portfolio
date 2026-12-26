@@ -43,7 +43,7 @@ export const en: typeof fr = {
     metaDescription:
       "Technical projects by Paul Viandier: development, systems, networks, cybersecurity and homelab, with their architecture and challenges.",
     title: "Projects",
-    description: "Each page covers the goal, the architecture, the challenges and the solutions.",
+    description: "What I build, with the choices, the challenges and the solutions.",
     back: "All projects",
     details: "View the project",
     sourceCode: "View the source code",

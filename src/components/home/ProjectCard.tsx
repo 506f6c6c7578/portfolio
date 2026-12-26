@@ -16,6 +16,7 @@ interface ProjectCardProps {
   icon: LucideIcon;
   stack: string[];
   detailsUrl: string;
+  isExternal: boolean;
   detailsLabel: string;
   sourceUrl?: string;
   sourceLabel: string;
@@ -27,10 +28,13 @@ export function ProjectCard({
   icon: Icon,
   stack,
   detailsUrl,
+  isExternal,
   detailsLabel,
   sourceUrl,
   sourceLabel,
 }: ProjectCardProps) {
+  const DetailsIcon = isExternal ? ArrowUpRight : ArrowRight;
+
   return (
     <Card className="h-full transition-colors hover:border-primary">
       <CardHeader>
@@ -54,11 +58,12 @@ export function ProjectCard({
       <CardFooter className="mt-auto flex-wrap gap-3">
         <a
           href={detailsUrl}
+          {...(isExternal && { target: "_blank", rel: "noopener" })}
           aria-label={`${detailsLabel} ${name}`}
           className={buttonVariants()}
         >
           {detailsLabel}
-          <ArrowRight aria-hidden="true" />
+          <DetailsIcon aria-hidden="true" />
         </a>
         {sourceUrl && (
           <a

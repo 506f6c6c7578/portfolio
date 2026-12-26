@@ -118,7 +118,10 @@ Champs propres aux projets :
 | ------------ | ----------------------------------------------------------- |
 | `skills`     | Compétences travaillées                                     |
 | `repository` | Adresse HTTPS du dépôt, facultative                         |
+| `website`    | Adresse HTTPS du site dédié, facultative                    |
 | `featured`   | `true` pour afficher le projet sur l'accueil et la page CV  |
+
+Un projet avec `website` n'a pas de page dans le portfolio : ses liens ouvrent directement son site. Le fichier ne contient alors que l'en-tête. Si la page existait déjà, redirigez son ancienne adresse avec `redirects` dans [astro.config.mjs](astro.config.mjs).
 
 Champs propres aux write-ups :
 

@@ -50,7 +50,7 @@ export const fr = {
     metaDescription:
       "Projets techniques de Paul Viandier\u00a0: développement, systèmes, réseaux, cybersécurité et homelab, avec leur architecture et leurs difficultés.",
     title: "Projets",
-    description: "Chaque fiche détaille l'objectif, l'architecture, les difficultés et les solutions.",
+    description: "Ce que je construis, avec les choix, les difficultés et les solutions.",
     back: "Tous les projets",
     details: "Voir le projet",
     sourceCode: "Voir le code source",

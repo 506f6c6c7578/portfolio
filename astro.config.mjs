@@ -46,6 +46,10 @@ export default defineConfig({
     defaultLocale,
     locales: [...locales],
   },
+  redirects: {
+    "/projects/nucleus": "https://nucleus.paulviandier.com/",
+    "/en/projects/nucleus": "https://nucleus.paulviandier.com/en/",
+  },
   integrations: [
     mdx(),
     react(),
@@ -60,6 +64,21 @@ export default defineConfig({
     plugins: [tailwindcss(), bundleServerDependencies],
   },
   fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Geist",
+      cssVariable: "--font-geist",
+      fallbacks: ["system-ui", "sans-serif"],
+      options: {
+        variants: [
+          {
+            src: ["@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"],
+            weight: "100 900",
+            style: "normal",
+          },
+        ],
+      },
+    },
     {
       provider: fontProviders.local(),
       name: "Space Grotesk",

@@ -34,6 +34,7 @@ const projects = defineCollection({
     category: z.enum(publicationCategories.projects),
     skills: z.array(z.string()).default([]),
     repository: z.url({ protocol: /^https$/ }).optional(),
+    website: z.url({ protocol: /^https$/ }).optional(),
     featured: z.boolean().default(false),
   }),
 });

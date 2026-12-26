@@ -35,8 +35,12 @@ const itemClass = "flex items-center gap-1.5";
       </>
     )
   }
-  <li class={itemClass}>
-    <Clock className="size-3.5" aria-hidden="true" />
-    {`${getReadingTime(publication)} ${publications.readingTime}`}
-  </li>
+  {
+    publication.body && (
+      <li class={itemClass}>
+        <Clock className="size-3.5" aria-hidden="true" />
+        {`${getReadingTime(publication)} ${publications.readingTime}`}
+      </li>
+    )
+  }
 </ul>

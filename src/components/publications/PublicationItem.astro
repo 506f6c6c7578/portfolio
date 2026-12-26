@@ -1,10 +1,9 @@
 ---
+import { ArrowUpRight } from "lucide-react";
 import PublicationBadges from "@/components/publications/PublicationBadges.astro";
 import PublicationMeta from "@/components/publications/PublicationMeta.astro";
-import { publicationPaths } from "@/config/publications";
 import type { Locale } from "@/i18n/config";
-import { localizePath } from "@/i18n/paths";
-import { getPublicationSlug, type Publication } from "@/lib/publications";
+import { getPublicationLink, type Publication } from "@/lib/publications";
 
 interface Props {
   publication: Publication;
@@ -14,7 +13,7 @@ interface Props {
 
 const { publication, locale, headingLevel: Heading = "h2" } = Astro.props;
 const { title, description } = publication.data;
-const path = `${publicationPaths[publication.collection]}${getPublicationSlug(publication)}/`;
+const { href, isExternal } = getPublicationLink(publication, locale);
 ---
 
 <article class="group relative flex flex-col gap-3 py-6">
@@ -23,10 +22,19 @@ const path = `${publicationPaths[publication.collection]}${getPublicationSlug(pu
     class="text-xl font-semibold tracking-tight transition-colors group-hover:text-primary-bright"
   >
     <a
-      href={localizePath(path, locale)}
+      href={href}
+      {...(isExternal && { target: "_blank", rel: "noopener" })}
       class="rounded-sm after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-ring"
     >
       {title}
+      {
+        isExternal && (
+          <ArrowUpRight
+            className="ml-1 inline size-4 text-muted-foreground"
+            aria-hidden="true"
+          />
+        )
+      }
     </a>
   </Heading>
   <p class="max-w-3xl text-muted-foreground">{description}</p>

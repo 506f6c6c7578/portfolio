@@ -28,7 +28,8 @@ export default {
         ring: token("ring"),
       },
       fontFamily: {
-        sans: ["var(--font-space-grotesk)"],
+        sans: ["var(--font-geist)"],
+        heading: ["var(--font-space-grotesk)"],
         mono: ["var(--font-jetbrains-mono)"],
       },
       animation: {
