@@ -1,5 +1,5 @@
 ---
-title: CleanBrew
+title: Nucleus
 description: Une app macOS qui désinstalle proprement les applications et gère Homebrew, sans ligne de commande.
 publishedAt: 2026-12-25
 category: development
@@ -13,13 +13,13 @@ skills:
   - Programmation défensive
   - Signature de code
   - Mises à jour sécurisées
-repository: https://github.com/506f6c6c7578/CleanBrew
+repository: https://github.com/506f6c6c7578/Nucleus
 featured: true
 ---
 
 ## Objectif
 
-Mettre une application à la Corbeille laisse souvent des caches, des réglages et des programmes de démarrage. CleanBrew les retrouve, explique pourquoi chaque fichier est concerné et laisse l'utilisateur décider. L'application donne aussi une interface graphique à Homebrew, le gestionnaire de paquets de macOS.
+Mettre une application à la Corbeille laisse souvent des caches, des réglages et des programmes de démarrage. Nucleus les retrouve, explique pourquoi chaque fichier est concerné et laisse l'utilisateur décider. L'application donne aussi une interface graphique à Homebrew, le gestionnaire de paquets de macOS.
 
 La contrainte de départ est simple&nbsp;: un outil qui supprime des fichiers doit préférer en oublier un plutôt que d'en supprimer un de trop.
 
@@ -40,7 +40,7 @@ La détection et la suppression sont séparées de l'interface, ce qui permet de
 
 ### Relier un fichier à la bonne application
 
-Un nom de dossier ne prouve pas grand-chose&nbsp;: deux applications peuvent partager un éditeur, un composant ou un mot. CleanBrew distingue donc trois niveaux&nbsp;:
+Un nom de dossier ne prouve pas grand-chose&nbsp;: deux applications peuvent partager un éditeur, un composant ou un mot. Nucleus distingue donc trois niveaux&nbsp;:
 
 - **100&nbsp;%** pour une preuve exacte, comme l'identifiant de l'application ou un chemin déclaré par Homebrew ;
 - **70&nbsp;%** pour le nom exact de l'application ou un composant commun à l'éditeur ;
@@ -50,7 +50,7 @@ Un fichier utilisé par une autre application installée est verrouillé ou masq
 
 ### Supprimer exactement ce qui a été analysé
 
-Entre l'analyse et le clic, un fichier peut être remplacé par un autre ou par un lien vers un dossier sensible. CleanBrew retient donc l'identité du fichier sur le disque, puis refait tous les contrôles juste avant de le déplacer. S'il a changé, la suppression est refusée.
+Entre l'analyse et le clic, un fichier peut être remplacé par un autre ou par un lien vers un dossier sensible. Nucleus retient donc l'identité du fichier sur le disque, puis refait tous les contrôles juste avant de le déplacer. S'il a changé, la suppression est refusée.
 
 ### Mettre à jour l'application sans faire confiance au serveur
 
@@ -58,6 +58,6 @@ Une mise à jour automatique est un moyen idéal de diffuser un programme malvei
 
 ## Limites
 
-L'application n'est pas notariée par Apple, ce qui demande un compte développeur payant. macOS bloque donc le premier lancement, et l'utilisateur doit l'autoriser dans les réglages. CleanBrew est réservé aux Mac Apple Silicon et son interface n'existe qu'en français.
+L'application n'est pas notariée par Apple, ce qui demande un compte développeur payant. macOS bloque donc le premier lancement, et l'utilisateur doit l'autoriser dans les réglages. Nucleus est réservé aux Mac Apple Silicon et son interface n'existe qu'en français.
 
 La Corbeille a aussi une exception&nbsp;: Homebrew supprime définitivement ses propres paquets et son cache.
