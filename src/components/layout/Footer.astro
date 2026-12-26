@@ -1,5 +1,6 @@
 ---
 import { Copyright } from "lucide-react";
+import MotionToggle from "@/components/layout/MotionToggle.astro";
 import { profileList } from "@/config/profiles";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -12,6 +13,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const { footer } = ui[locale];
+const linkClass =
+  "inline-flex min-h-6 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 const externalAttributes = { target: "_blank", rel: "noopener noreferrer" };
 const links = [
   ...profileList.map(({ name, url }) => ({
@@ -40,13 +43,16 @@ const links = [
             <a
               href={href}
               {...attributes}
-              class="inline-flex min-h-6 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              class={linkClass}
             >
               {label}
             </a>
           </li>
         ))
       }
+      <li class="has-[[hidden]]:hidden motion-reduce:hidden">
+        <MotionToggle locale={locale} class={linkClass} />
+      </li>
     </ul>
   </div>
 </footer>

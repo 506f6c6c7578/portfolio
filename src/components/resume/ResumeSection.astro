@@ -7,7 +7,7 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<section aria-labelledby={id} class="mt-16 border-t pt-12">
+<section aria-labelledby={id} class="mt-16 border-t pt-12" data-reveal>
   <h2 id={id} class="mb-6 text-2xl font-bold tracking-tight">{title}</h2>
   <slot />
 </section>

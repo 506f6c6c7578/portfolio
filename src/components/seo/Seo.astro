@@ -119,7 +119,7 @@ const serializedStructuredData = JSON.stringify(structuredData).replaceAll("<", 
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
-{!isIndexed && <meta name="robots" content="noindex" />}
+<meta name="robots" content={isIndexed ? "max-image-preview:large" : "noindex"} />
 {isIndexed && <link rel="canonical" href={canonical} />}
 {
   isIndexed &&

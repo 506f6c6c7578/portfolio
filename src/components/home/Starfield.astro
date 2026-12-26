@@ -25,22 +25,26 @@ const layers = layerDelayClasses.map((delayClass) => ({
 }));
 ---
 
-<svg
-  viewBox={`0 0 ${width} ${height}`}
-  preserveAspectRatio="xMidYMid slice"
-  class:list={["pointer-events-none absolute inset-0 -z-10 size-full text-foreground", className]}
+<div
+  class:list={["pointer-events-none absolute inset-0 -z-10 text-foreground", className]}
   aria-hidden="true"
 >
   {
     layers.map(({ delayClass, stars }) => (
-      <g
-        class:list={["animate-twinkle opacity-80 motion-reduce:animate-none", delayClass]}
+      <svg
+        data-ambient
+        viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="xMidYMid slice"
         fill="currentColor"
+        class:list={[
+          "absolute inset-0 size-full animate-twinkle opacity-80 motion-reduce:animate-none",
+          delayClass,
+        ]}
       >
         {stars.map(({ x, y, radius }) => (
           <circle cx={x} cy={y} r={radius} />
         ))}
-      </g>
+      </svg>
     ))
   }
-</svg>
+</div>

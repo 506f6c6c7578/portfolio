@@ -7,6 +7,8 @@ export const en: typeof fr = {
     skipToContent: "Skip to content",
     mainNavigation: "Main navigation",
     menu: "Menu",
+    pauseAnimations: "Pause animations",
+    resumeAnimations: "Resume animations",
     home: "Home",
   },
   home: {

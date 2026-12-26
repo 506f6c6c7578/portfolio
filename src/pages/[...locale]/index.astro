@@ -52,12 +52,12 @@ const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:just
         <ArrowRight aria-hidden="true" />
       </a>
     </div>
-    <ul class="mt-12 grid gap-6 lg:grid-cols-2" data-reveal>
+    <ul class="mt-12 grid gap-6 lg:grid-cols-2">
       {
         featuredProjects.map((project) => {
           const { href, isExternal } = getPublicationLink(project, locale);
           return (
-            <li class="lg:first:nth-last-[odd]:col-span-2">
+            <li class="lg:first:nth-last-[odd]:col-span-2" data-reveal>
               <ProjectCard
                 name={project.data.title}
                 description={project.data.description}
@@ -107,7 +107,7 @@ const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:just
             <ArrowRight aria-hidden="true" />
           </a>
         </div>
-        <div class="mt-12" data-reveal>
+        <div class="mt-12">
           <TrainingGrid trainings={latestTrainings} locale={locale} />
         </div>
       </Section>
@@ -115,8 +115,8 @@ const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:just
   }
 
   <Section id="astrophysics">
-    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16" data-reveal>
-      <div>
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal>
         <SectionHeading id="astrophysics" locale={locale} />
         <div
           class="mt-10 flex flex-col gap-6 text-lg leading-relaxed text-pretty text-muted-foreground"
@@ -129,7 +129,9 @@ const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:just
           </p>
         </div>
       </div>
-      <GeminiMap label={astrophysics.map} />
+      <div data-reveal>
+        <GeminiMap label={astrophysics.map} />
+      </div>
     </div>
   </Section>
 
@@ -137,5 +139,5 @@ const sectionHeaderClass = "flex flex-col gap-6 sm:flex-row sm:items-end sm:just
 </BaseLayout>
 
 <script>
-  import "@/scripts/home-animations";
+  import "@/scripts/scramble-title";
 </script>

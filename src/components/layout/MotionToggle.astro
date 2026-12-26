@@ -1,0 +1,29 @@
+---
+import { Pause, Play } from "lucide-react";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const { pauseAnimations, resumeAnimations } = ui[locale].a11y;
+---
+
+<button
+  type="button"
+  data-motion-toggle
+  hidden
+  class:list={["cursor-pointer motion-reduce:hidden", className]}
+>
+  <span class="inline-flex items-center gap-1.5 in-data-motion-paused:hidden">
+    <Pause className="size-3.5" aria-hidden="true" />
+    {pauseAnimations}
+  </span>
+  <span class="hidden items-center gap-1.5 in-data-motion-paused:inline-flex">
+    <Play className="size-3.5" aria-hidden="true" />
+    {resumeAnimations}
+  </span>
+</button>

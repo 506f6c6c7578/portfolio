@@ -102,6 +102,7 @@ const getSearchText = (publication: Publication) =>
           <li
             data-category={publication.data.category}
             data-search={getSearchText(publication)}
+            data-reveal
             class="border-t"
           >
             <PublicationItem publication={publication} locale={locale} />

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "lenis/dist/lenis.css";
 @config "../../tailwind.config.mjs";
 
 @view-transition {
@@ -11,6 +10,33 @@
   @view-transition {
     navigation: none;
   }
+}
+
+@keyframes rise {
+  from {
+    opacity: var(--rise-opacity, 0);
+    transform: translateY(1.5rem);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root[data-smooth-scroll] {
+    scroll-behavior: smooth;
+  }
+
+  [data-rise],
+  [data-reveal="visible"] {
+    animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--rise-order, 0) * 80ms);
+  }
+
+  [data-reveal="hidden"]:not(:focus-within) {
+    opacity: 0;
+  }
+}
+
+:root[data-motion-paused] [data-ambient] {
+  animation-play-state: paused;
 }
 
 @layer base {
@@ -35,13 +61,13 @@
     --destructive-bright: 0 90% 74%;
     --border: 240 10% 16%;
     --input: 240 8% 42%;
-    --ring: 261 73% 62%;
+    --ring: 261 90% 76%;
     --radius: 0.375rem;
     color-scheme: dark;
   }
 
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
 
   body {

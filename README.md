@@ -8,7 +8,7 @@ Portfolio de Paul Viandier, consacré à la cybersécurité offensive et à l'as
 
 - [Astro](https://astro.build) et TypeScript
 - [Tailwind CSS](https://tailwindcss.com), [shadcn/ui](https://ui.shadcn.com) et [Lucide](https://lucide.dev)
-- [GSAP](https://gsap.com) et [Lenis](https://lenis.dev) pour les animations et le défilement
+- Animations et défilement en CSS natif, sans bibliothèque
 - [Resend](https://resend.com) et [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) pour le formulaire de contact
 
 ## Démarrer en local

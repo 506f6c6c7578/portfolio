@@ -23,10 +23,10 @@ function getActiveHeading(isAtEnd: boolean) {
   return headings.findLast(isReached) ?? headings[0];
 }
 
-function centerActiveLink() {
+function centerActiveLink(behavior: ScrollBehavior) {
   for (const scroller of scrollers) {
     const link = scroller.querySelector<HTMLElement>("[aria-current]");
-    if (link) scroller.scrollTop = link.offsetTop - scroller.clientHeight / 2;
+    if (link) scroller.scrollTo({ top: link.offsetTop - scroller.clientHeight / 2, behavior });
   }
 }
 
@@ -38,7 +38,7 @@ function setActiveHeading(heading: HTMLElement | undefined) {
     if (link.dataset.tocLink === heading.id) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
-  centerActiveLink();
+  centerActiveLink(reducedMotion.matches ? "instant" : "smooth");
 
   if (!label || label.textContent === heading.textContent) return;
   label.textContent = heading.textContent;
@@ -57,7 +57,7 @@ function update() {
   setActiveHeading(getActiveHeading(scrollRange > 0 && scrollRange - window.scrollY <= 1));
 }
 
-document.querySelector("#toc-panel")?.addEventListener("toggle", centerActiveLink);
+document.querySelector("#toc-panel")?.addEventListener("toggle", () => centerActiveLink("instant"));
 
 window.addEventListener("scroll", update, { passive: true });
 window.addEventListener("resize", update);

@@ -14,7 +14,7 @@ const { trainings, locale } = Astro.props;
 <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
   {
     trainings.map((training) => (
-      <li>
+      <li data-reveal>
         <TrainingCard training={training} locale={locale} />
       </li>
     ))

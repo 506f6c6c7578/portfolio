@@ -23,13 +23,19 @@ const isResumeVisible = await hasResume();
   <Starfield class="mask-b-from-60%" />
   <div class="mx-auto flex min-h-svh max-w-6xl flex-col justify-center gap-8 px-6 pt-28 pb-16">
     <h1
+      data-rise
       data-scramble
       class="max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
     >
       {hero.titleLines.map((line) => <span class="block">{`${line} `}</span>)}
     </h1>
-    <p class="max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">{hero.intro}</p>
-    <div class="flex flex-col gap-3 sm:flex-row">
+    <p
+      data-rise
+      class="max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground [--rise-opacity:1] [--rise-order:1]"
+    >
+      {hero.intro}
+    </p>
+    <div data-rise class="flex flex-col gap-3 [--rise-order:2] sm:flex-row">
       <a href={localizePath("/contact/", locale)} class={buttonVariants({ size: "lg" })}>
         {contact.action}
         <ArrowRight aria-hidden="true" />
@@ -55,7 +61,11 @@ const isResumeVisible = await hasResume();
         GitHub
       </a>
     </div>
-    <section aria-labelledby="apprenticeship-title" class="mt-4 border-t pt-8">
+    <section
+      data-rise
+      aria-labelledby="apprenticeship-title"
+      class="mt-4 border-t pt-8 [--rise-order:3]"
+    >
       <h2 id="apprenticeship-title" class="text-lg font-semibold text-primary-bright">
         {resume.goal}
       </h2>
@@ -63,3 +73,28 @@ const isResumeVisible = await hasResume();
     </section>
   </div>
 </div>
+
+<style>
+  h1 :global([data-scramble-word]) {
+    white-space: nowrap;
+  }
+
+  h1 :global([data-scramble-word] > span) {
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 :global([data-glyph]) {
+    color: transparent;
+  }
+
+  h1 :global([data-glyph])::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    color: hsl(var(--foreground));
+    content: attr(data-glyph);
+    content: attr(data-glyph) / "";
+  }
+</style>

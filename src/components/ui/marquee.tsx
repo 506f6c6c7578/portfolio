@@ -20,6 +20,7 @@ function Marquee({
         <div
           key={String(isDuplicate)}
           aria-hidden={isDuplicate || undefined}
+          data-ambient=""
           className={cn(
             "flex shrink-0 animate-marquee gap-(--gap) group-hover:[animation-play-state:paused] motion-reduce:shrink motion-reduce:animate-none motion-reduce:flex-wrap",
             reverse && "[animation-direction:reverse]",

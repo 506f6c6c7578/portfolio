@@ -16,6 +16,7 @@ const bundleServerDependencies = {
 export default defineConfig({
   site: site.url,
   output: "static",
+  trailingSlash: "always",
   adapter: node({ mode: "standalone", staticHeaders: true, bodySizeLimit: 64 * 1024 }),
   security: {
     allowedDomains: [{ protocol: "https", hostname: site.hostname }],

@@ -14,6 +14,8 @@ export const fr = {
     skipToContent: "Aller au contenu",
     mainNavigation: "Navigation principale",
     menu: "Menu",
+    pauseAnimations: "Mettre les animations en pause",
+    resumeAnimations: "Relancer les animations",
     home: "Accueil",
   },
   home: {
